@@ -2,6 +2,9 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Reetama Ghosh | Geopolitical Intelligence Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="prefetch" href="middle-east.html">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#04060a;--panel:rgba(14,19,30,.78);--line:rgba(212,167,76,.28);--gold:#e0b25a;--red:#e0382c;--text:#ece9e2;--mute:#a4abb8;--serif:'Playfair Display',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',monospace}
@@ -28,7 +31,7 @@ h1{font:600 clamp(36px,4.7vw,66px)/1.08 var(--serif);margin:26px 0 14px;text-sha
 .sub{font-size:17px;color:#ddd9d0}.sub s{text-decoration:none;margin:0 14px;color:var(--mute)}
 .chips{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
 .chip{padding:9px 20px 9px 14px;border:1px solid var(--line);border-radius:99px;background:rgba(10,14,22,.8);font-size:12.5px;display:flex;gap:10px;align-items:center}.chip b{color:var(--gold);font-weight:400;font-size:15px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;backdrop-filter:blur(10px);transition:.35s}
+.panel{background:rgba(14,19,30,.92);border:1px solid var(--line);border-radius:12px;transition:border-color .3s,box-shadow .3s,transform .3s}
 .panel:hover{border-color:rgba(224,178,90,.6);box-shadow:0 0 26px rgba(224,178,90,.14)}
 .stats{display:grid;grid-template-columns:repeat(5,1fr) 1.9fr;gap:10px;margin:6px 0 14px}
 .stat{padding:14px 16px;display:flex;gap:12px;align-items:center;min-height:84px}.stat .ic{font-size:26px;color:var(--gold)}.stat:first-child .ic{color:var(--red)}
@@ -143,7 +146,7 @@ h1{font:600 clamp(36px,4.7vw,66px)/1.08 var(--serif);margin:26px 0 14px;text-sha
 /* CONFIG: url = project page file. Leave url:"" for a project that is not built yet (card shows "In progress"). */
 const PROJECTS=[
 {title:"Red Sea & Maritime Security Intelligence",url:"red-sea.html",img:"images/portfolio-p1.jpg",bg:"linear-gradient(#27507a,#0e1e33 60%,#3b2a1c)",sources:"IMF PortWatch, Lloyd's List, US MARAD, ACLED",obj:"Measure how Houthi attacks reshaped Red Sea and Suez shipping.",method:"Time-series analysis of transits against attack events.",marks:["suez","bab","yemen"],bars:[80,76,78,45,34,38,42,36]},
-{title:"Middle East Conflict Event Analysis",url:"",img:"images/portfolio-p2.jpg",bg:"linear-gradient(#8a7456,#3c3225)",sources:"UCDP GED v26.1, news reports",obj:"Track conflict events by country and month.",method:"Event aggregation and trend comparison.",marks:["syria","iran","yemen"],bars:[30,36,28,50,44,70,60,82]},
+{title:"Middle East Conflict Event Analysis",url:"middle-east.html",img:"images/portfolio-p2.jpg",bg:"linear-gradient(#8a7456,#3c3225)",sources:"UCDP GED v26.1, news reports",obj:"Track conflict events by country and month.",method:"Event aggregation and trend comparison.",marks:["syria","iran","yemen"],bars:[30,36,28,50,44,70,60,82]},
 {title:"US–Iran Strategic Escalation Tracker",url:"us-iran-war.html",img:"images/portfolio-p3.jpg",bg:"linear-gradient(90deg,#1c3566,#111a30 50%,#1a4a35)",sources:"Own OSINT tracking",obj:"Chart the escalation timeline between the US and Iran.",method:"Manual and automated OSINT event coding.",marks:["iran","hormuz"],bars:[10,18,30,42,55,70,85,95]},
 {title:"Gulf Defence & Arms Transfer Analysis",url:"gulf-arms-imports.html",img:"images/portfolio-p4.jpg",bg:"linear-gradient(#5b86b8,#1b2a40)",sources:"SIPRI, US State Dept, CENTCOM",obj:"Compare arms imports across Gulf states.",method:"SIPRI trend-indicator values and official notifications.",marks:["gulf"],bars:[95,80,66,52,40,30,22,15]},
 {title:"Displacement Flows from Syria and Yemen",url:"displacement-flows.html",img:"images/portfolio-p5.jpg",bg:"linear-gradient(#6f8aa6,#2b3a4a 60%,#5a4b3a)",sources:"UNHCR, IOM, OCHA",obj:"Map displacement flows from Syria and Yemen.",method:"Flow aggregation by origin and destination.",marks:["syria","yemen"],bars:[40,60,52,70,64,48,56,44]},
