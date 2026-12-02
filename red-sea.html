@@ -1,0 +1,236 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Red Sea Maritime Security Command Center</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#050b14;--p:#0a1626;--ln:#16324f;--tx:#cfe8ff;--b:#19c2ff;--o:#ff9a1f;--r:#ff3b3b;--g:#2bff88;--y:#ffd400;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 ui-monospace,Menlo,Consolas,monospace}
+h1{font-size:clamp(20px,4.5vw,38px);letter-spacing:.12em;margin:0 0 6px;color:var(--b);text-shadow:0 0 18px #19c2ff88}
+h2{font-size:14px;letter-spacing:.18em;color:var(--o);margin:0 0 10px}
+.s{max-width:1100px;margin:auto;padding:22px 14px;border-top:1px solid var(--ln)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.c{background:var(--p);border:1px solid var(--ln);padding:10px;border-radius:4px}
+.c b{display:block;font-size:22px;color:var(--b)}.c small,.n{color:#6f93b5;font-size:11px}
+canvas{width:100%;display:block;border:1px solid var(--ln);border-radius:4px;background:#05243f}
+.w{position:relative}.tip{position:absolute;pointer-events:none;background:#000d;border:1px solid var(--b);padding:6px 8px;font-size:11px;display:none;white-space:pre;z-index:3}
+button,label{background:var(--p);color:var(--tx);border:1px solid var(--ln);padding:5px 9px;margin:0 4px 6px 0;font:inherit;font-size:12px;cursor:pointer;border-radius:3px;display:inline-block}
+button.on{border-color:var(--b);color:var(--b)}
+.dm{background:#ff9a1f22;color:var(--o);text-align:center;font-size:11px;padding:4px;border-bottom:1px solid var(--o)}
+.bar{display:flex;height:14px}.bar i{flex:1}.pt{position:relative;height:14px}.pt u{position:absolute;top:0;width:0;height:0;border:7px solid transparent;border-bottom-color:#fff;transform:translateX(-7px);transition:left 1s}
+#ld{position:fixed;inset:0;background:#02060c;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity 1s;overflow:hidden}
+#ld i{position:absolute;bottom:18%;width:70px;height:16px;background:#19c2ff44;clip-path:polygon(0 0,100% 0,85% 100%,10% 100%);animation:sl 5s linear infinite}
+@keyframes sl{from{left:-90px}to{left:100%}}
+.fd{height:150px;overflow:hidden;position:relative}.fd div{animation:sc 30s linear infinite}
+@keyframes sc{to{transform:translateY(-50%)}}.fd p{margin:0 0 10px;border-left:2px solid var(--b);padding-left:8px}.fd em{color:var(--o);font-style:normal}
+#tl p{margin:6px 0;border-left:2px solid var(--o);padding-left:8px}#tl a,.c a{color:var(--b)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+svg text{fill:var(--tx);font:11px ui-monospace,monospace}
+.bars{display:flex;align-items:flex-end;height:80px;gap:3px}.bars i{flex:1;background:var(--b);height:0;transition:height 1.2s}
+</style></head><body>
+<div id="ld"><h1>RED SEA MARITIME SECURITY<br>COMMAND CENTER</h1><div class="n">INITIALIZING FEEDS</div><i></i><i style="animation-delay:-2s;bottom:24%"></i><i style="animation-delay:-3.5s;bottom:12%"></i></div>
+<div class="dm">DEMO DATA. Vessel positions, counters and scores are simulated. Facts carry their source. Connect AIS, PortWatch and news APIs to go live.</div>
+
+<section class="s"><h1>RED SEA MARITIME SECURITY COMMAND CENTER</h1>
+<div class="n" style="margin-bottom:10px">GEO-STRATEGIC PORTFOLIO SECTION</div>
+<div class="g"><div class="c"><b>12-15%</b><small>of global trade transits the Red Sea corridor</small></div>
+<div class="c"><b>80%+</b><small>of global merchandise trade moves by sea (UNCTAD)</small></div>
+<div class="c"><b id="k1">0</b><small>ships tracked (sim)</small></div><div class="c"><b id="k2">0</b><small>incidents logged (sim)</small></div>
+<div class="c"><b id="k3">0</b><small>naval assets detected (sim)</small></div><div class="c"><b id="k4">0</b><small>ports active (sim)</small></div></div>
+<h2 style="margin-top:16px">LIVE MIDDLE EAST MARITIME MAP</h2>
+<div id="ly"></div>
+<div class="w"><canvas id="m1"></canvas><div class="tip" id="tip"></div></div>
+<div class="n" id="sel">Click a vessel to trace its route.</div>
+<div class="two" style="margin-top:10px"><div class="c"><small>VESSEL MOVEMENT FEED</small><div id="vf" style="height:110px;overflow:hidden"></div></div>
+<div class="c"><small>SECURITY ALERTS (DEMO)</small><div id="af" style="height:110px;overflow:hidden;color:var(--o)"></div></div></div>
+<div class="n" style="margin-top:6px">Map layers use a stylized outline. Intended sources: MarineTraffic AIS, VesselFinder, IMF PortWatch, OpenStreetMap, Mapbox.</div></section>
+
+<section class="s"><h2>MARITIME THREAT DASHBOARD</h2>
+<div class="bar"><i style="background:var(--g)"></i><i style="background:var(--y)"></i><i style="background:var(--o)"></i><i style="background:var(--r)"></i></div><div class="pt"><u id="pt"></u></div>
+<div class="n">GREEN LOW / YELLOW GUARDED / ORANGE ELEVATED / RED HIGH</div>
+<div class="g" style="margin-top:10px"><div class="c"><b id="rs">0</b><small>AI risk score (heuristic, not a forecast)</small></div><div class="c"><b id="rl">-</b><small>threat level</small></div><div class="c"><b id="t1">0</b><small>confirmed incidents (sim)</small></div><div class="c"><b id="t2">0</b><small>active warnings (sim)</small></div><div class="c"><b id="t3">0</b><small>diversion events (sim)</small></div><div class="c"><b id="t4">0</b><small>naval escort ops (sim)</small></div><div class="c"><b id="t5">0</b><small>war risk premium, % of hull value (sim)</small></div></div>
+<p class="n">IMO monitors verified attacks on commercial shipping in the Red Sea region.</p></section>
+
+<section class="s"><h2>RED SEA TRAFFIC FLOW MONITOR</h2>
+<div class="g"><div class="c"><b id="f1">0</b><small>vessels in Red Sea (sim)</small></div><div class="c"><b id="f2">0</b><small>vessels in Gulf of Aden (sim)</small></div><div class="c"><b id="f3">0</b><small>Suez transits per day (sim)</small></div><div class="c"><b id="f4">0</b><small>Bab el-Mandeb transits per day (sim)</small></div><div class="c"><b>+10 days</b><small>typical added time on Cape route, Asia to Europe</small></div></div>
+<div style="margin:10px 0 4px">Diverted share: <input type="range" id="dv" min="0" max="100" value="55"> <span id="dvt">55%</span></div>
+<svg viewBox="0 0 700 200" width="100%"><path id="p1" fill="none" stroke="#2bff88" stroke-dasharray="8 6" d="M60 70H650"><animate attributeName="stroke-dashoffset" from="28" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path id="p2" fill="none" stroke="#ff3b3b" stroke-dasharray="8 6" d="M180 70C200 180 520 180 650 70"><animate attributeName="stroke-dashoffset" from="28" to="0" dur="1s" repeatCount="indefinite"/></path>
+<text x="400" y="160" text-anchor="middle" fill="#ff3b3b">Cape of Good Hope</text>
+<g id="nd"></g></svg></section>
+
+<section class="s"><h2>HOUTHI ACTIVITY TIMELINE</h2><div id="yr"></div><div id="tl"></div>
+<p class="n">UN, IMO and maritime security reporting show Houthi attacks on merchant shipping have disrupted navigation in the Red Sea, Bab el-Mandeb and Gulf of Aden. Dates are from public reporting. Verify before citing.</p></section>
+
+<section class="s"><h2>GLOBAL TRADE IMPACT</h2>
+<div class="g"><div class="c"><b>12-15%</b><small>global trade exposure</small></div><div class="c"><b>~12%</b><small>seaborne oil trade via Bab el-Mandeb, 2023 (EIA)</small></div><div class="c"><b>~30%</b><small>container traffic via Suez before the crisis (widely cited)</small></div><div class="c"><b id="sri">0</b><small>supply chain risk index (sim)</small></div></div>
+<p class="n">UNCTAD reports that chokepoint disruption lengthens voyages and raises costs and supply chain uncertainty.</p>
+<div class="g" id="ch"></div><div class="n">Chart series are illustrative. Replace with Drewry WCI, PortWatch and Sea-Intelligence data.</div></section>
+
+<section class="s"><h2>STRATEGIC CHOKEPOINT MONITOR</h2>
+<div class="two"><svg viewBox="0 0 300 300" width="100%" id="wh"></svg><div class="c" id="wi" style="min-height:200px"></div></div></section>
+
+<section class="s"><h2>GEOPOLITICAL INFLUENCE MAP</h2><canvas id="m3"></canvas>
+<div class="c" id="ai" style="margin-top:10px">Click a circle on the map for sourced information on that actor.</div>
+<div class="n">Rings: actor influence. Orange dashes: energy route. Green dashes: trade route. Diamonds: ports and bases. Click a circle for details.</div></section>
+
+<section class="s"><h2>INTELLIGENCE FEED</h2><div class="fd"><div id="nf"></div></div>
+<div class="n">Reference items with sources. Connect RSS or APIs for UN, IMO, UNCTAD, Reuters, AP, Al Jazeera, Bloomberg, CSIS, CFR, ISW and CENTCOM.</div></section>
+
+<section class="s"><h2>3D GLOBE AND HOLOGRAPHIC CHOKEPOINT</h2>
+<div class="two"><div><canvas id="gl" width="360" height="360" style="background:none;max-width:360px;margin:auto"></canvas><div class="n">Singapore to Bab el-Mandeb to Suez to Europe</div></div>
+<div><canvas id="ho" width="360" height="360" style="background:none;max-width:360px;margin:auto"></canvas><div class="n">Bab el-Mandeb, schematic model</div></div></div></section>
+
+<section class="s"><h2>DATA SOURCES</h2><p class="n">United Nations, UNCTAD, IMO, IMF PortWatch, Suez Canal Authority, US CENTCOM, CSIS, CFR, MarineTraffic, VesselFinder, Reuters, Al Jazeera.</p></section>
+
+<script>
+const $=s=>document.querySelector(s),W=36,H=30,rnd=a=>a[Math.random()*a.length|0];
+const LAND=[[[30,31],[32.3,31.2],[32.5,30],[33.5,27.5],[35,24],[37,21],[38.5,18],[40,15.5],[42.5,13],[43.3,11.7],[44,10.5],[46,10.4],[48,11.3],[51.2,11.8],[51,10],[49,6],[47,4],[30,4]],
+[[32.5,30],[34.9,29.5],[35.5,28],[37,25.5],[39,22],[41,19],[42.5,16.5],[43.2,13.5],[45,12.8],[48,14],[52,16],[55,17.5],[57.5,19],[59.8,22.5],[58.5,23.8],[56.5,24.8],[56.3,26],[55,25.5],[54,24.3],[51.5,24.5],[51.6,26],[50.2,26.5],[49.5,28],[48,29.8],[48,34],[36,34],[35.8,33],[34.9,31.5],[34.2,31.3],[32.3,31.2]],
+[[48,30.5],[50,30],[51.5,27.8],[54,26.5],[56.3,27],[57,25.8],[61.5,25.3],[66,25.2],[66,34],[48,34]]];
+const CH=[['Bab el-Mandeb',43.4,12.6,8,-8],['Hodeidah',42.95,14.8,8,0],['Gulf of Aden',47,12.2,8,12],['Suez Canal',32.55,30,8,-2],['Hormuz',56.4,26.5,8,-6],['Jeddah',39.2,21.5,-46,4],['Djibouti',43.15,11.6,-50,14]];
+const maps=[];
+function mk(id,draw){const c=$(id);const m={c,x:c.getContext('2d'),draw};maps.push(m);return m}
+function fit(){const d=Math.min(2,devicePixelRatio||1);maps.forEach(m=>{if(!m.c.clientWidth)return;m.w=m.c.clientWidth;m.h=m.w*H/W;m.c.width=m.w*d;m.c.height=m.h*d;m.c.style.height=m.h+'px';m.x.setTransform(d,0,0,d,0,0)})}
+const pj=(m,a,b)=>[(a-30)/W*m.w,(34-b)/H*m.h];
+function base(m){const{x,w,h}=m,p=(a,b)=>pj(m,a,b);x.fillStyle='#05243f';x.fillRect(0,0,w,h);x.strokeStyle='#0d3556';x.lineWidth=.5;
+for(let l=35;l<66;l+=5){const a=p(l,0)[0];x.beginPath();x.moveTo(a,0);x.lineTo(a,h);x.stroke()}
+for(let l=5;l<34;l+=5){const b=p(30,l)[1];x.beginPath();x.moveTo(0,b);x.lineTo(w,b);x.stroke()}
+LAND.forEach(P=>{x.beginPath();P.forEach((q,i)=>{const[a,b]=p(q[0],q[1]);i?x.lineTo(a,b):x.moveTo(a,b)});x.closePath();x.fillStyle='#0b1522';x.fill();x.strokeStyle='#2b8fd0';x.lineWidth=1;x.stroke()});
+x.fillStyle='#4a7aa3';x.font=(w<500?7:10)+'px monospace';[['RED SEA',35.6,22],['ARABIAN SEA',58,14],['PERSIAN GULF',50,27.6],['SAUDI ARABIA',42,25],['EGYPT',31,28],['IRAN',55,31],['YEMEN',46,16.5],['SUDAN',32,16],['ETHIOPIA',36,8],['SOMALIA',46,6]].forEach(t=>{const[a,b]=p(t[1],t[2]);x.fillText(t[0],a,b)})}
+const mk0=p=>{let L=[0];for(let i=1;i<p.length;i++)L.push(L[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));return{p,L,T:L[L.length-1]}};
+const R0=mk0([[66,16],[58,13],[51,12.2],[46,12],[43.4,12.6],[41,15],[38.5,19],[36,23],[34,27],[32.6,29.8]]);
+const R1=mk0([[56.4,26.5],[59,24.5],[60,19],[55,14.5],[51,12.2],[46,12],[43.4,12.6],[41,15],[38.5,19],[36,23],[34,27],[32.6,29.8]]);
+const R2=mk0([[66,12],[58,8],[50,5],[46,4]]);
+const at=(r,t)=>{const d=t*r.T;let i=1;while(i<r.L.length-1&&r.L[i]<d)i++;const f=(d-r.L[i-1])/(r.L[i]-r.L[i-1]),a=r.p[i-1],b=r.p[i];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]};
+const A1=['Aurora','Meridian','Pacific','Cobalt','Sahara','Orion','Lotus','Vega','Coral','Nordic'],A2=['Star','Voyager','Trader','Spirit','Pioneer','Express'],FL=['Panama','Liberia','Marshall Is.','Singapore','Malta','Greece'];
+const TY={cont:['#19c2ff','Containers'],tank:['#ff9a1f','Crude oil'],lng:['#b06bff','LNG'],naval:['#ffffff','Naval']};
+let D=55;const S=[];
+for(let i=0;i<80;i++){const ty=rnd(['cont','cont','cont','tank','tank','lng']),dv=Math.random()*100<D&&ty!='tank';
+S.push({ty,r:dv?R2:(ty=='tank'&&Math.random()<.5?R1:R0),t:Math.random(),sp:(3+Math.random()*3)*1e-4,d:dv?1:rnd([1,-1]),ox:(Math.random()-.5)*.3,oy:(Math.random()-.5)*.3,n:rnd(A1)+' '+rnd(A2),c:rnd(FL),eta:(8+Math.random()*200|0)+' h',dv})}
+[[43.4,12.6],[43.4,12.6],[47,12.2],[39,19.5],[56.4,26.5],[56.4,26.5]].forEach((q,i)=>S.push({ty:'naval',nv:q,a:i*1.7,n:'Naval unit '+(i+1),c:rnd(['US','EU','China','India','France']),eta:'On station',dv:0}));
+function sp(s,m){let q;if(s.nv)q=[s.nv[0]+Math.cos(s.a)*.7,s.nv[1]+Math.sin(s.a)*.7];else{q=at(s.r,s.t);q=[q[0]+s.ox,q[1]+s.oy]}return[q,pj(m,q[0],q[1])]}
+const risk=q=>{const b=Math.hypot(q[0]-43.4,q[1]-12.6);return b<3?'HIGH':(q[0]>43&&q[0]<52&&q[1]>10&&q[1]<14)?'ELEVATED':(q[0]<43.5&&q[1]>12&&q[1]<28)?'GUARDED':'LOW'};
+const L={cont:1,tank:1,lng:1,naval:1,choke:1};let sel=null;
+$('#ly').innerHTML=[['cont','Container ships'],['tank','Oil tankers'],['lng','LNG carriers'],['naval','Naval assets'],['choke','Chokepoints']].map(a=>`<label><input type=checkbox checked data-k=${a[0]}> ${a[1]}</label>`).join('');
+$('#ly').onchange=e=>{L[e.target.dataset.k]=e.target.checked};
+const m1=mk('#m1',m=>{base(m);const{x}=m,t=performance.now();
+x.setLineDash([6,5]);x.lineDashOffset=-t/60;[R0,R1,R2].forEach((r,i)=>{x.strokeStyle=i==2?'#ff3b3b88':'#2bff8877';x.lineWidth=1.2;x.beginPath();r.p.forEach((q,j)=>{const[a,b]=pj(m,q[0],q[1]);j?x.lineTo(a,b):x.moveTo(a,b)});x.stroke()});x.setLineDash([]);
+if(sel&&sel.r){x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();sel.r.p.forEach((q,j)=>{const[a,b]=pj(m,q[0],q[1]);j?x.lineTo(a,b):x.moveTo(a,b)});x.stroke()}
+S.forEach(s=>{if(!L[s.ty])return;const[,[a,b]]=sp(s,m);x.fillStyle=s.dv?'#ff3b3b':TY[s.ty][0];x.beginPath();x.arc(a,b,s.ty=='naval'?3.5:2.4,0,7);x.fill();if(s===sel){x.strokeStyle='#fff';x.beginPath();x.arc(a,b,8+Math.sin(t/200)*2,0,7);x.stroke()}});
+if(L.choke)CH.forEach(c=>{const[a,b]=pj(m,c[1],c[2]);x.strokeStyle='#ff3b3b';x.fillStyle='#ff3b3b';x.beginPath();x.arc(a,b,3,0,7);x.fill();x.globalAlpha=1-(t/20%60)/60;x.beginPath();x.arc(a,b,4+(t/20%60)/4,0,7);x.stroke();x.globalAlpha=1;x.fillStyle='#ffb0b0';x.font=(m.w<500?7:10)+'px monospace';x.fillText(c[0],a+c[3],b+c[4])})});
+const tip=$('#tip');
+function near(e){const r=m1.c.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;let best=null,bd=14;S.forEach(s=>{if(!L[s.ty])return;const[q,[a,b]]=sp(s,m1),d=Math.hypot(a-mx,b-my);if(d<bd){bd=d;best=[s,q,mx,my]}});return best}
+m1.c.onmousemove=e=>{const n=near(e);if(!n){tip.style.display='none';return}const s=n[0];tip.style.display='block';tip.style.left=n[2]+12+'px';tip.style.top=n[3]+12+'px';tip.textContent=`${s.n}\nCountry: ${s.c}\nDestination: ${s.dv?'Cape of Good Hope':s.d>0?'Suez / Europe':s.nv?'Patrol':'Asia'}\nCargo: ${TY[s.ty][1]}\nETA: ${s.eta}\nRisk zone: ${risk(n[1])}`};
+m1.c.onclick=e=>{const n=near(e);sel=n?n[0]:null;$('#sel').textContent=sel?`Tracking ${sel.n}. Route highlighted in white.`:'Click a vessel to trace its route.'};
+// threat
+let score=58;const LV=[['LOW','#2bff88'],['GUARDED','#ffd400'],['ELEVATED','#ff9a1f'],['HIGH','#ff3b3b']];
+function tick(){score=Math.max(20,Math.min(90,score+(Math.random()-.5)*5));const i=score<25?0:score<50?1:score<75?2:3;
+$('#rs').textContent=score|0;$('#rl').textContent=LV[i][0];$('#rl').style.color=LV[i][1];$('#pt').style.left=score+'%';$('#sri').textContent=(score*.9|0);
+const set=(k,v)=>$(k).textContent=v;set('#t1',score*1.4|0);set('#t2',score/8|0);set('#t3',(D*.6|0)+(score/10|0));set('#t4',score/10|0);set('#t5',(score/100*.9).toFixed(2));
+set('#k1',S.length);set('#k2',score*1.4|0);set('#k3',S.filter(s=>s.nv).length);set('#k4',7);
+let rs=0,ga=0;S.forEach(s=>{if(s.nv)return;const q=at(s.r,s.t);if(q[0]<43.5&&q[1]>12.6)rs++;else if(q[0]>=43.5&&q[0]<52&&q[1]>10&&q[1]<14)ga++});set('#f1',rs);set('#f2',ga);
+set('#f3',Math.round(72*(1-D/100)));set('#f4',Math.round(75*(1-D/100)));
+const s=rnd(S.filter(s=>!s.nv));const v=document.createElement('div');v.textContent=`${s.n} (${s.c}) ${s.dv?'diverting via Cape':s.d>0?'northbound':'southbound'}`;$('#vf').prepend(v);while($('#vf').children.length>6)$('#vf').lastChild.remove();
+if(Math.random()<.35){const a=document.createElement('div');a.textContent=rnd(['Advisory: elevated threat near Bab el-Mandeb','Warning: GNSS interference reported, Gulf of Aden','Escort group formed, Hodeidah approaches','Route diversion advised for tankers'])+' (demo)';$('#af').prepend(a);while($('#af').children.length>5)$('#af').lastChild.remove()}}
+setInterval(tick,2000);
+// sankey
+const NS=['Asia','Indian Ocean','Bab el-Mandeb','Red Sea','Suez','Europe'];
+$('#nd').innerHTML=NS.map((n,i)=>{const x=[60,180,300,420,540,650][i];return`<circle cx=${x} cy=70 r=5 fill="#19c2ff"/><text x=${x} y=50 text-anchor=middle>${n}</text>`}).join('');
+function dv(){D=+$('#dv').value;$('#dvt').textContent=D+'%';$('#p1').setAttribute('stroke-width',2+(100-D)*.2);$('#p2').setAttribute('stroke-width',1+D*.2);
+S.forEach(s=>{if(s.nv||s.ty=='tank')return;if(!s.dv&&Math.random()*100<D&&s.d>0){s.r=R2;s.dv=1;s.t=0}else if(s.dv&&Math.random()*100>D){s.r=R0;s.dv=0;s.t=Math.random()}})}
+$('#dv').oninput=dv;dv();
+// timeline
+const EV={2023:['Nov 19: Galaxy Leader seized by Houthi forces','Dec 18: US announces Operation Prosperity Guardian','Dec: carriers begin rerouting around the Cape'],
+2024:['Jan 10: UN Security Council Resolution 2722 on attacks on shipping','Jan 12: US and UK begin strikes on Houthi targets','Feb 19: EU Operation Aspides launches','Feb 18: Rubymar hit, sinks Mar 2','Jun 12: Tutor attacked'],
+2025:['Mar 15: US begins Operation Rough Rider','May 6: US and Houthi ceasefire, mediated by Oman','Jul 6-7: Magic Seas and Eternity C attacked and sunk'],2026:['Jan 26: Houthis threaten to resume Red Sea attacks as US-Iran tensions rise. <a href="https://new.intellinews.com/articles/yemen-houthi-threaten-to-resume-red-sea-shipping-attacks-as-us-iran-tensions-escalate-422148" target=_blank rel=noopener>bne IntelliNews</a>','Feb 28: US and Israel launch war on Iran. <a href="https://www.aljazeera.com/news/2026/8/12/six-killed-in-houthi-attack-on-bab-al-mandeb-ship-yemens-government-says" target=_blank rel=noopener>Al Jazeera</a>','Late Feb to Mar 1: Houthi officials signal an imminent return to targeting ships. <a href="https://gcaptain.com/red-sea-corridor" target=_blank rel=noopener>gCaptain</a>','Mar 30: US advisory warns Houthis still threaten shipping in the Red Sea, Bab el-Mandeb and Gulf of Aden. <a href="https://shipandbunker.com/news/world/742430-us-warns-houthis-still-pose-threat-to-shipping-in-red-sea" target=_blank rel=noopener>Ship & Bunker</a>','Jul 13: Saudi strike on Sanaa airport runway. The 2022 UN-backed truce breaks down. <a href="https://www.aljazeera.com/news/2026/8/12/six-killed-in-houthi-attack-on-bab-al-mandeb-ship-yemens-government-says" target=_blank rel=noopener>Al Jazeera</a>','Jul 20: Houthis declare a naval blockade on Saudi shipping in the Red Sea. <a href="https://www.aljazeera.com/news/2026/7/20/yemens-houthis-declare-naval-blockade-of-saudi-arabia-what-to-know" target=_blank rel=noopener>Al Jazeera</a>','Jul 22: Tankers Encelia and Layla targeted with drones and missiles. Jul 28: Ghazal targeted, not hit. <a href="https://africacenter.org/spotlight/2026-houthi-red-sea-threats/" target=_blank rel=noopener>Africa Center</a>','Jul 24: UN Secretary-General voices alarm at renewed attacks and urges de-escalation. <a href="https://www.globalsecurity.org/military/library/news/2026/07/mil-260724-azertac01.htm" target=_blank rel=noopener>AZERTAC</a>','Aug 11: Egyptian-owned Tihamah struck in Bab el-Mandeb. At least six killed, the first shipping deaths linked to the Houthis since the Iran war began. <a href="https://www.aljazeera.com/news/2026/8/12/six-killed-in-houthi-attack-on-bab-al-mandeb-ship-yemens-government-says" target=_blank rel=noopener>Al Jazeera</a>','Aug: Saudi Arabia launches the 15-member Multinational Maritime Security Alliance. <a href="https://africacenter.org/spotlight/2026-houthi-red-sea-threats/" target=_blank rel=noopener>Africa Center</a>','Aug 24: Saudi tanker Amzan targeted with ballistic missiles. <a href="https://africacenter.org/spotlight/2026-houthi-red-sea-threats/" target=_blank rel=noopener>Africa Center</a>','Sep: Houthis attack Saudi Arabia’s East-West crude pipeline. <a href="https://africacenter.org/spotlight/2026-houthi-red-sea-threats/" target=_blank rel=noopener>Africa Center</a>','Since Jul: 12 attacks or attempts on commercial vessels. Weekly Bab el-Mandeb transits fell to 25 after the July strikes. <a href="https://africacenter.org/spotlight/2026-houthi-red-sea-threats/" target=_blank rel=noopener>Africa Center</a>']};
+$('#yr').innerHTML=Object.keys(EV).map(y=>`<button data-y=${y}>${y}</button>`).join('');
+$('#yr').onclick=e=>{const y=e.target.dataset.y;if(!y)return;[...$('#yr').children].forEach(b=>b.classList.toggle('on',b===e.target));$('#tl').innerHTML=EV[y].map(t=>`<p>${t}</p>`).join('')};$('#yr').children[0].click();
+// charts
+const CS=[['Freight cost index',[100,150,240,230,300,200,170,150],'#ff9a1f'],['Route diversions %',[5,30,60,65,60,55,50,45],'#ff3b3b'],['Transit delay, days',[0,4,9,10,10,9,9,8],'#19c2ff'],['Fuel use increase %',[0,15,30,35,35,30,30,28],'#2bff88']];
+$('#ch').innerHTML=CS.map(c=>`<div class=c><small>${c[0]}</small><div class=bars>${c[1].map(v=>`<i data-h=${v/Math.max(...c[1])*100} style="background:${c[2]}"></i>`).join('')}</div></div>`).join('');
+setTimeout(()=>document.querySelectorAll('.bars i').forEach(i=>i.style.height=i.dataset.h+'%'),500);
+// chokepoint wheel
+const WI=[['Strait of Hormuz','Roughly 20 million barrels of oil per day, about one fifth of global petroleum liquids use (EIA).','US Fifth Fleet, Bahrain.','Tanker seizures and attacks on shipping have occurred in and near the strait since 2019.',75,'#ff3b3b'],
+['Bab el-Mandeb','About 8.7 million barrels per day in 2023, near 4 in 2024 (EIA).','EU Aspides, US task forces, Djibouti bases.','Houthi missile and drone attacks since Nov 2023.',90,'#ff3b3b'],
+['Suez Canal','Carried about 12% of global trade before the crisis. Transits fell by about half in 2024 (IMF PortWatch).','Egyptian forces, Suez Canal Authority.','Revenue loss from diverted traffic.',55,'#ff9a1f'],
+['Gulf of Aden','Approach lane to Bab el-Mandeb for Asia to Europe traffic.','EU Atalanta, CMF.','Piracy history and Houthi threat zone.',65,'#ff9a1f']];
+$('#wh').innerHTML='<circle cx=150 cy=150 r=100 fill=none stroke="#16324f"/>'+WI.map((w,i)=>{const a=i*Math.PI/2-Math.PI/2,x=150+Math.cos(a)*100,y=150+Math.sin(a)*100;return`<g data-i=${i} style="cursor:pointer"><circle cx=${x} cy=${y} r=22 fill="${w[5]}33" stroke="${w[5]}"><animate attributeName=r values="20;25;20" dur="${2+i*.3}s" repeatCount=indefinite /></circle><text x=${x} y=${y+3} text-anchor=middle>#${i+1}</text></g>`}).join('')+'<text x=150 y=146 text-anchor=middle>CHOKEPOINTS</text><text x=150 y=160 text-anchor=middle>click a node</text>';
+const wi=i=>{const w=WI[i];$('#wi').innerHTML=`<b style="color:var(--b)">#${i+1} ${w[0]}</b><p>Trade volume: ${w[1]}</p><p>Security assessment: ${w[3]} Heuristic risk ${w[4]}/100.</p><p>Naval presence: ${w[2]}</p>`};
+$('#wh').onclick=e=>{const g=e.target.closest('g');if(g)wi(+g.dataset.i)};wi(0);
+// influence
+const AC=[['Saudi Arabia',44,24,'#2bff88'],['UAE',54,24,'#ff9a1f'],['Iran',54.5,31,'#ff3b3b'],['Egypt',31.5,27.5,'#19c2ff'],['United States',50.6,26.2,'#ffffff'],['EU',39.5,17.5,'#b06bff'],['China',43.2,11.6,'#ffd400'],['Russia',37.2,19.6,'#ff6bd6']];
+const lk=(u,l)=>` <a href="${u}" target="_blank" rel="noopener">${l}</a>`;
+const AFR='https://africacenter.org/spotlight/2026-houthi-red-sea-threats/',AJ='https://www.aljazeera.com/news/2026/8/12/six-killed-in-houthi-attack-on-bab-al-mandeb-ship-yemens-government-says',UANI='https://www.unitedagainstnucleariran.com/node/46600';
+const IN={
+'Saudi Arabia':['Red Sea oil exporter and a main Houthi target in 2026.',[
+'Raised crude shipments via Yanbu on the Red Sea from about 1 to 4.9 million barrels per day after Iran restricted Hormuz.'+lk(AFR,'Africa Center'),
+'Jul 20: Houthis declared a naval blockade on Saudi shipping.'+lk('https://www.aljazeera.com/news/2026/7/20/yemens-houthis-declare-naval-blockade-of-saudi-arabia-what-to-know','Al Jazeera'),
+'Aug: launched the 15-member Multinational Maritime Security Alliance.'+lk(AFR,'Africa Center'),
+'Sep: Houthis attacked the East-West crude pipeline.'+lk(AFR,'Africa Center')]],
+'UAE':['Port and base network across the Red Sea and Horn of Africa.',[
+'DP World holds 51% of Berbera port after a $442 million investment.'+lk('https://farmlandgrab.org/post/33404-the-uae-s-quiet-empire','New Internationalist'),
+'Assab in Eritrea became an Emirati military and logistics hub for Yemen operations.'+lk('https://farmlandgrab.org/post/33404-the-uae-s-quiet-empire','New Internationalist'),
+'Jan 2026: Somalia annulled its agreements with the UAE. DP World kept operating in Berbera.'+lk('https://agsi.org/analysis/across-the-red-sea-gulf-rivalries-and-the-horn-of-africa-security-landscape/','AGSI'),
+'Competes with Saudi Arabia for port access in the Horn of Africa.'+lk('https://ecfr.eu/article/power-struggle-what-the-saudi-uae-rivalry-means-for-the-red-sea-and-europe','ECFR')]],
+'Iran':['Holds leverage over Hormuz and backs the Houthis.',[
+'Feb 28: the US and Israel launched war on Iran.'+lk(AJ,'Al Jazeera'),
+'IMO confirmed 136 incidents involving commercial vessels in the Gulf, Hormuz and Gulf of Oman since the war began (as of Nov 13).'+lk(UANI,'UANI'),
+'Seven tankers struck in Hormuz between Nov 16 and Nov 23, per JMIC.'+lk('https://gulfnews.com/world/mena/iran-attacks-on-gulf-shipping-hit-highest-levels-since-conflict-began-why-strait-of-hormuz-is-on-alert-1.500757611','Gulf News'),
+'Al Jazeera reports Hormuz oil traffic down 40 percent.'+lk('https://aljazeera.com/news/2026/11/24/hormuz-oil-traffic-is-down-40-percent-are-irans-tanker-attacks-working','Al Jazeera'),
+'Houthi strikes on Red Sea shipping resumed in July after a half-year pause.'+lk(AFR,'Africa Center')]],
+'Egypt':['Suez Canal operator. Revenue follows Red Sea security.',[
+'FY2025/26 canal revenue: $4.67 billion, up 23%. The record was $9.4 billion in FY2022/23.'+lk('https://english.ahram.org.eg/News/571808.aspx','Ahram Online'),
+'Aug 2026: revenue $567.1 million, 1,358 vessels, traffic up 27% year on year.'+lk('https://english.ahram.org.eg/News/577076.aspx','Ahram Online'),
+'Nov 2026 to date: $593 million, up 101.2% year on year.'+lk('https://english.ahram.org.eg/News/583266.aspx','Ahram Online'),
+'The Saudi crown prince sought Egypt’s backing against Houthi attacks.'+lk('https://www.wral.com/news/ap/56966-saudi-crown-prince-seeks-egypt-s-backing-as-houthi-attacks-rattle-red-sea-oil-routes/','AP')]],
+'United States':['Naval power in Bahrain and Djibouti. Enforces a blockade on Iranian ports.',[
+'The Fifth Fleet is headquartered in Bahrain. The US base in Djibouti sits close to China’s base.'+lk('https://www.congress.gov/crs_external_products/IF/PDF/IF11304/IF11304.5.pdf','CRS'),
+'Maintains a maritime blockade on Iranian ports. In Aug, US forces fired on the Vela Nova for trying to break it.'+lk(AJ,'Al Jazeera'),
+'US-facilitated Hormuz transits averaged 33.8 vessels per day in early Nov, with a record 135 in four days.'+lk(UANI,'UANI'),
+'Mar 30: issued an advisory on Houthi threats in the Red Sea, Bab el-Mandeb and Gulf of Aden.'+lk('https://shipandbunker.com/news/world/742430-us-warns-houthis-still-pose-threat-to-shipping-in-red-sea','Ship & Bunker')]],
+'EU':['Escort mission Aspides covers the Red Sea and Gulf waters.',[
+'Feb 2026: mandate extended to Feb 28, 2027. Headquarters in Larissa, Greece.'+lk('https://www.marinelink.com/news/eu-extends-mandate-operation-aspides-536049','MarineLink'),
+'Operates in the Red Sea, Gulf of Aden, Arabian Sea, Gulf of Oman and the Gulf. It monitors Hormuz.'+lk('https://gcaptain.com/eu-extends-red-sea-naval-mission-to-2027/','gCaptain'),
+'Common costs: €14.92 million for Mar 2026 to Feb 2027. Six warships operate.'+lk('https://en.portnews.ru/news/397284/','PortNews')]],
+'China':['Only formally acknowledged overseas base, in Djibouti.',[
+'The PLA Support Base in Djibouti opened Aug 1, 2017.'+lk('https://features.csis.org/hiddenreach/china-djibouti-base-upgrade/','CSIS'),
+'Sep 2026: CSIS reports upgrades at the base.'+lk('https://features.csis.org/hiddenreach/china-djibouti-base-upgrade/','CSIS'),
+'Sep 24: China’s defense ministry says the base operates normally.'+lk('https://www.globalsecurity.org/wmd/library/news/china/2026/09/china-260924-globaltimes02.htm','Global Times'),
+'Oct 22: China and Djibouti joint statement backs freedom of navigation in the Red Sea.'+lk('https://www.asiaone.com/world/china-djibouti-say-all-countries-should-enjoy-freedom-navigation-red-sea','Reuters via AsiaOne')]],
+'Russia':['No operating Red Sea base. Port Sudan plan is stalled.',[
+'Feb 2025: Sudan and Russia announced an agreement for a Port Sudan naval base.'+lk('https://jamestown.org/credibility-of-russias-red-sea-naval-facility-agreement-with-sudan/','Jamestown'),
+'Dec 2025: Sudan froze the plan.'+lk('https://sudantribune.com/article/307846','Sudan Tribune'),
+'Nov 3, 2026: closed-door talks reopened a logistics point and naval base proposal.'+lk('https://sudantribune.com/?p=320863','Sudan Tribune'),
+'Carnegie (Nov 2026): Russia is still waiting on the base.'+lk('https://carnegieendowment.org/russia-eurasia/politika/2026/10/russia-sudan-military-base','Carnegie')]]};
+let selA=null;
+function showA(n){selA=n;const[r,f]=IN[n];$('#ai').innerHTML=`<b style="color:var(--b)">${n}</b><div class=n>${r}</div><ul style="margin:8px 0 0;padding-left:18px">${f.map(x=>`<li>${x}</li>`).join('')}</ul>`}
+const m3=mk('#m3',m=>{base(m);const{x}=m,t=performance.now(),p=(a,b)=>pj(m,a,b),ln=(pts,c)=>{x.strokeStyle=c;x.setLineDash([6,5]);x.lineDashOffset=-t/50;x.lineWidth=1.5;x.beginPath();pts.forEach((q,i)=>{const[a,b]=p(q[0],q[1]);i?x.lineTo(a,b):x.moveTo(a,b)});x.stroke();x.setLineDash([])};
+ln([[56.4,26.5],[59,24.5],[60,19],[55,14.5],[46,12],[43.4,12.6],[38.5,19],[34,27],[32.6,29.8]],'#ff9a1f');ln([[66,16],[51,12.2],[43.4,12.6],[38.5,19],[32.6,29.8]],'#2bff88');
+AC.forEach((q,i)=>{const[a,b]=p(q[1],q[2]);for(let k=0;k<2;k++){const f=((t/1500+i*.13+k*.5)%1);x.globalAlpha=1-f;x.strokeStyle=q[3];x.lineWidth=1.5;x.beginPath();x.arc(a,b,6+f*(m.w/14),0,7);x.stroke()}x.globalAlpha=1;x.fillStyle=q[3];x.fillRect(a-3,b-3,6,6);if(selA==q[0]){x.strokeStyle='#fff';x.lineWidth=2.5;x.beginPath();x.arc(a,b,13,0,7);x.stroke()}x.fillStyle=q[3];x.font=(m.w<500?8:11)+'px monospace';x.fillText(q[0],a+8,b-6)});
+[[43.15,11.6],[45,10.4],[37.2,19.6],[55,25]].forEach(q=>{const[a,b]=p(q[0],q[1]);x.fillStyle='#ffd400';x.beginPath();x.moveTo(a,b-5);x.lineTo(a+5,b);x.lineTo(a,b+5);x.lineTo(a-5,b);x.fill()})});
+const hitA=e=>{const r=m3.c.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;return AC.find(q=>{const[a,b]=pj(m3,q[1],q[2]);return Math.hypot(a-mx,b-my)<24})};
+m3.c.onclick=e=>{const h=hitA(e);if(h)showA(h[0])};
+m3.c.onmousemove=e=>{m3.c.style.cursor=hitA(e)?'pointer':'default'};
+// feed
+const NF=[['UN','Security Council Resolution 2722 (Jan 2024) demanded an end to Houthi attacks on merchant shipping.','Maritime Security'],['IMO','The IMO Council has condemned attacks on commercial vessels in the Red Sea region.','Shipping Incidents'],['UNCTAD','Suez Canal transits fell sharply in 2024 as vessels rerouted around the Cape of Good Hope.','Trade Disruptions'],['CENTCOM','CENTCOM has reported intercepts of Houthi missiles and drones aimed at shipping since late 2023.','Naval Operations'],['EU','Operation Aspides, launched Feb 2024, escorts vessels in the Red Sea.','Naval Operations'],['EIA','Oil flows through Bab el-Mandeb roughly halved in 2024 versus 2023.','Energy Security'],['IMF PortWatch','PortWatch tracks daily chokepoint transits from satellite AIS data.','Trade Disruptions']];
+$('#nf').innerHTML=NF.concat(NF).map(n=>`<p><em>${n[0]} | ${n[2]}</em><br>${n[1]}</p>`).join('');
+// globe
+const gx=$('#gl').getContext('2d'),RT=[[103.8,1.3,'Singapore'],[79.9,6.9,'Colombo'],[45,12.8,'Bab el-Mandeb'],[32.5,30,'Suez'],[4.5,51.9,'Europe']];
+function globe(t){const s=360,r=150,c=180,l0=105-100*((t/14000)%1),f0=20*Math.PI/180;gx.clearRect(0,0,s,s);
+const P=(lo,la)=>{const f=la*Math.PI/180,l=(lo-l0)*Math.PI/180;return[c+r*Math.cos(f)*Math.sin(l),c-r*(Math.cos(f0)*Math.sin(f)-Math.sin(f0)*Math.cos(f)*Math.cos(l)),Math.sin(f0)*Math.sin(f)+Math.cos(f0)*Math.cos(f)*Math.cos(l)>0]};
+gx.fillStyle='#06223a';gx.beginPath();gx.arc(c,c,r,0,7);gx.fill();gx.strokeStyle='#19c2ff';gx.stroke();gx.strokeStyle='#0f4468';
+for(let lo=-180;lo<180;lo+=30){gx.beginPath();let on=0;for(let la=-80;la<=80;la+=5){const q=P(lo,la);if(q[2]){on?gx.lineTo(q[0],q[1]):gx.moveTo(q[0],q[1]);on=1}else on=0}gx.stroke()}
+for(let la=-60;la<=60;la+=30){gx.beginPath();let on=0;for(let lo=-180;lo<=180;lo+=5){const q=P(lo,la);if(q[2]){on?gx.lineTo(q[0],q[1]):gx.moveTo(q[0],q[1]);on=1}else on=0}gx.stroke()}
+gx.strokeStyle='#2bff88';gx.lineWidth=2;gx.beginPath();let on=0;for(let i=0;i<RT.length-1;i++)for(let k=0;k<=20;k++){const a=RT[i],b=RT[i+1],q=P(a[0]+(b[0]-a[0])*k/20,a[1]+(b[1]-a[1])*k/20);if(q[2]){on?gx.lineTo(q[0],q[1]):gx.moveTo(q[0],q[1]);on=1}else on=0}gx.stroke();gx.lineWidth=1;
+gx.fillStyle='#fff';gx.font='11px monospace';RT.forEach(q=>{const p=P(q[0],q[1]);if(p[2]){gx.beginPath();gx.arc(p[0],p[1],3,0,7);gx.fill();gx.fillText(q[2],p[0]+6,p[1]-4)}})}
+// holo
+const hx=$('#ho').getContext('2d'),WC=[[41.5,14.8],[42.3,13.6],[42.8,12.8],[43.3,12],[43.7,11.5],[44.5,11]],EC=[[42.8,15],[43.1,14],[43.2,13.2],[43.5,12.7],[44.5,12.8],[45.5,12.8]];
+function holo(t){const a=t/2000,ca=Math.cos(a),sa=Math.sin(a);hx.clearRect(0,0,360,360);
+const P=(lo,la,y)=>{const X=(lo-43.6)*70,Z=(la-13)*70,u=X*ca-Z*sa,v=X*sa+Z*ca;return[180+u,200-y+v*.4]};
+hx.strokeStyle='#19c2ff';hx.lineWidth=1;[[WC,40],[EC,28]].forEach(([C,hh])=>{[0,hh].forEach(y=>{hx.beginPath();C.forEach((q,i)=>{const p=P(q[0],q[1],y);i?hx.lineTo(p[0],p[1]):hx.moveTo(p[0],p[1])});hx.stroke()});C.forEach(q=>{const p0=P(q[0],q[1],0),p1=P(q[0],q[1],hh);hx.beginPath();hx.moveTo(p0[0],p0[1]);hx.lineTo(p1[0],p1[1]);hx.stroke()})});
+hx.strokeStyle='#ff9a1f';hx.beginPath();for(let k=0;k<=24;k++){const p=P(43.4+Math.cos(k/24*6.283)*.1,12.65+Math.sin(k/24*6.283)*.1,6);k?hx.lineTo(p[0],p[1]):hx.moveTo(p[0],p[1])}hx.stroke();
+hx.fillStyle='#2bff88';for(let i=0;i<5;i++){const f=((t/6000+i/5)%1),p=P(43.2+Math.sin(f*6)*.05,14.6-f*3.2,2);hx.fillRect(p[0]-2,p[1]-2,4,4)}
+hx.fillStyle='#ff3b3b';const q=P(43.4,12.6,50);hx.fillText('BAB EL-MANDEB',q[0]-40,q[1])}
+// loop
+fit();addEventListener('resize',fit);
+(function f(t){S.forEach(s=>{if(s.nv)s.a+=.01;else{s.t+=s.sp*s.d;if(s.t>1)s.t=0;if(s.t<0)s.t=1}});maps.forEach(m=>m.w&&m.draw(m));globe(t);holo(t);requestAnimationFrame(f)})(0);
+tick();setTimeout(()=>{$('#ld').style.opacity=0;setTimeout(()=>$('#ld').remove(),1000)},2200);
+</script></body></html>
