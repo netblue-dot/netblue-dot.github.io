@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Conflict to Europe: The Displacement Corridors of Syria and Yemen</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--bg:#050a16;--card:rgba(16,24,42,.72);--line:rgba(224,178,90,.25);--gold:#e0b25a;--or:#f08a2c;--grn:#3fbf6a;--txt:#ece9e2;--mut:#9aa3b5;--serif:'Playfair Display',Georgia,serif;--mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;background:radial-gradient(900px 500px at 85% -100px,#1d3a7060,transparent),radial-gradient(700px 400px at 0 20%,#f08a2c18,transparent),var(--bg);background-attachment:fixed}
+body{color:var(--txt);font:15px/1.55 Inter,system-ui,sans-serif;max-width:1240px;margin:auto;padding:0 22px 60px}
+section{margin-top:56px}
+h1{font:700 clamp(30px,5vw,54px)/1.1 var(--serif);background:linear-gradient(90deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font:600 24px var(--serif);margin-bottom:6px}h2:before{content:"";display:inline-block;width:24px;height:2px;background:var(--gold);margin-right:10px;vertical-align:middle}
+.lbl{font:12px var(--mono);letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
+.sub{color:var(--mut);max-width:780px;margin:6px 0 16px}
+nav{position:sticky;top:0;z-index:1000;display:flex;gap:4px;flex-wrap:wrap;padding:10px 0;background:#050a16d8;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav a{color:var(--mut);text-decoration:none;padding:5px 12px;border-radius:99px;font:11.5px var(--mono);text-transform:uppercase}nav a:hover{color:var(--gold);background:#e0b25a18}
+.card{background:var(--card);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;padding:20px;transition:border-color .3s}.card:hover{border-color:#e0b25a80}
+.g{display:grid;gap:16px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+@media(max-width:850px){.g2{grid-template-columns:1fr}}
+.hero{padding:44px 0 6px}
+.kpi b{display:block;font:700 40px var(--serif);color:var(--gold)}.kpi span{color:var(--mut);font-size:13px}
+.bd{display:inline-block;margin-top:8px;font:10.5px var(--mono);color:var(--gold);background:#e0b25a14;border:1px solid var(--line);border-radius:99px;padding:3px 10px;cursor:pointer}.bd:hover{background:#e0b25a30}
+.bd.s{color:var(--or);border-color:#f08a2c66}
+.tick{overflow:hidden;white-space:nowrap;border:1px solid var(--line);border-radius:99px;background:var(--card);display:flex;align-items:center;margin-top:20px}
+.tick .live{background:#e0382c;font:600 11px Inter;padding:6px 16px;letter-spacing:.08em;flex:none}
+.tick .tr{flex:1;overflow:hidden}.tick .run{display:inline-block;padding-left:100%;animation:sc 90s linear infinite}.tick:hover .run{animation-play-state:paused}
+.tick a{color:var(--txt);text-decoration:none;font-size:13px;padding:0 24px;border-right:1px solid var(--line)}.tick a:hover{color:var(--gold)}.tick small{color:var(--mut);font:10px var(--mono);margin-left:8px}
+@keyframes sc{to{transform:translateX(-100%)}}
+#map,#mapA,#mapB{height:560px;border-radius:12px;background:#0a1020}
+.leaflet-popup-content-wrapper,.leaflet-tooltip{background:#101828;color:var(--txt);border:1px solid #5a4a22}.leaflet-popup-tip{background:#101828}
+.bar{display:grid;grid-template-columns:150px 1fr 90px;gap:10px;align-items:center;margin:10px 0;font-size:14px}
+.bar i{display:block;height:18px;border-radius:4px;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1);background:linear-gradient(90deg,#8a6a2a,var(--gold),#8a6a2a);background-size:200% 100%;animation:sh 3s linear infinite}
+.bar.o i{background:linear-gradient(90deg,#9a4f12,var(--or))}.bar.gr i{background:linear-gradient(90deg,#1f7a42,var(--grn))}
+@keyframes sh{to{background-position:-200% 0}}
+.bar span:last-child{text-align:right;font:12px var(--mono);color:var(--mut)}
+.note{font:11.5px/1.6 var(--mono);color:#7f8aa0;margin-top:10px}
+.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:18px;position:relative}
+@media(max-width:850px){.steps{grid-template-columns:1fr 1fr}}
+.st{padding:14px 10px;border:1px solid var(--line);border-radius:12px;text-align:center;opacity:.35;transition:all .6s;font-size:13px}
+.st.on{opacity:1;border-color:var(--gold);box-shadow:0 0 22px #e0b25a30;transform:translateY(-4px)}.st b{display:block;font:20px var(--serif);color:var(--gold)}
+.donut{width:190px;height:190px;transform:rotate(-90deg)}.donut circle{fill:none;stroke-width:7}.donut .bgc{stroke:#1d2740}.donut .fg{stroke:var(--or);stroke-linecap:round;transition:stroke-dasharray 1.8s ease}
+.dwrap{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.dwrap big{font:700 38px var(--serif);color:var(--or);display:block}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th{font:11px var(--mono);color:var(--gold);text-transform:uppercase;text-align:left;padding:8px;border-bottom:1px solid var(--gold)}td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}td a{color:var(--gold);text-decoration:none}
+.tw{max-height:460px;overflow:auto}
+.rv{opacity:0;transform:translateY(18px);transition:all .9s ease}.rv.in{opacity:1;transform:none}
+#pv{position:fixed;right:20px;bottom:20px;width:min(420px,calc(100vw - 40px));z-index:2000;display:none;background:#0b1224;border:1px solid var(--gold);border-radius:14px;padding:18px;box-shadow:0 20px 60px #000c}
+#pv.on{display:block}#pv h4{font:600 18px var(--serif);margin-bottom:8px}#pv dt{font:10.5px var(--mono);color:var(--gold);margin-top:8px}#pv dd{margin:0;font-size:13.5px}#pv button{position:absolute;right:12px;top:10px;background:none;border:0;color:var(--mut);font-size:20px;cursor:pointer}
+.tags button{font:11px var(--mono);background:#101828;color:var(--txt);border:1px solid var(--line);border-radius:99px;padding:5px 12px;cursor:pointer;margin:0 6px 6px 0}.tags button.on{border-color:var(--gold);color:var(--gold)}
+.pend li{margin:6px 0 6px 18px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<nav><a href="index.html">&larr; Portfolio</a><a href="#hero">Overview</a><a href="#mideast">Middle East</a><a href="#sea">Boat routes</a><a href="#route">Land and sea corridor</a><a href="#frontex">Route data</a><a href="#returns">Returns</a><a href="#funding">Funding</a><a href="#journey">Journey</a><a href="#lib">Sources</a></nav>
+
+<header class="hero" id="hero"><div class="lbl">Policy intelligence dashboard</div>
+<h1>From Conflict to Europe: The Displacement Corridors of Syria and Yemen</h1>
+<p class="sub">Every number carries a source badge. Click any badge to see the publication, method, date and link. Orange badges mark figures supplied by the author that this page has not re-checked against the portal.</p>
+<div class="g g3" id="kpis"></div>
+<div class="tick"><span class="live">LIVE</span><div class="tr"><div class="run" id="run"></div></div></div>
+<p class="note">Headlines come from the sources opened for this build (Frontex, UNHCR, ALNAP). Reuters, BBC, IOM and OCHA feeds need a data/news.json file that this page does not have.</p>
+</header>
+
+<section id="mideast" class="rv"><h2>Middle East map</h2>
+<p class="sub">Real map. Orange marks the two countries of origin in this brief. Gold marks the countries the UNHCR Syria portal lists as hosting registered Syrian refugees.</p>
+<div class="card"><div id="mapA"></div>
+<span class="bd" data-p="tr">Türkiye: Government of Türkiye via UNHCR</span> <span class="bd" data-p="reg4">Egypt, Iraq, Jordan, Lebanon: UNHCR</span> <span class="bd s" data-p="syr9">Syria: supplied</span> <span class="bd s" data-p="yemidp">Yemen: supplied</span>
+<p class="note">Country outlines load from a public GeoJSON file and need internet access. Map: OpenStreetMap contributors, CARTO.</p></div></section>
+
+<section id="sea" class="rv"><h2>Routes by boat</h2>
+<p class="sub">The main Mediterranean sea corridors into the EU in 2026, from Frontex releases. Boats are illustrative and show direction only. The Frontex releases opened for this page do not break out Syrian nationals, so these routes show where boat crossings happen, not how many Syrians use them.</p>
+<div class="card"><div id="mapB"></div>
+<div class="tw" style="margin-top:14px;max-height:none"><table><thead><tr><th>Sea route</th><th>Departure and arrival (Frontex)</th><th>2026 figure</th><th>Source</th></tr></thead><tbody>
+<tr><td>Aegean crossing</td><td>Turkish coast to eastern Aegean islands</td><td>Part of the Eastern Mediterranean route: 20,232 detections, Jan to Jul (28% lower)</td><td><span class="bd" data-p="fx7">Frontex, 14 Aug 2026</span></td></tr>
+<tr><td>Libya to Crete</td><td>Eastern Libya to Crete. Busiest corridor on the Eastern Mediterranean route in 2026</td><td>Not reported separately</td><td><span class="bd" data-p="fx6">Frontex, 13 Nov 2026</span></td></tr>
+<tr><td>Libya to Italy</td><td>Libya is the main departure country towards Italy</td><td>16,454 detections, Jan to Jul (55% lower)</td><td><span class="bd" data-p="fx7">Frontex, 14 Aug 2026</span></td></tr>
+<tr><td>Algeria to Balearic Islands</td><td>Algeria is the main departure country for sea crossings</td><td>About 19,700 detections, Jan to Oct (21% higher)</td><td><span class="bd" data-p="fx6">Frontex, 13 Nov 2026</span></td></tr>
+<tr><td>Cyprus</td><td>Sea arrivals</td><td>Small share of the Eastern Mediterranean route</td><td><span class="bd" data-p="fx6">Frontex, 13 Nov 2026</span></td></tr></tbody></table></div>
+<p class="note">Yemen, Red Sea and Gulf of Aden boat movements are not shown. No verified dataset for them was loaded. IOM DTM Yemen is the place to source them.</p></div></section>
+
+<section id="route" class="rv"><h2>Eastern Mediterranean corridor</h2>
+<p class="sub">Real map. The glowing line follows the corridor named in the brief, from Syria through Türkiye and the Aegean to Germany. Particles are illustrative: they show direction, not measured volumes by segment, because no verified segment-level volumes are loaded. Hover a segment or a marker.</p>
+<div class="card"><div class="tags" id="tags"></div><div id="map"></div>
+<span class="bd" data-p="eucorr">Source: European Council, Eastern Mediterranean Route</span> <span class="bd" data-p="frontexm">Source: Frontex route classification</span>
+<p class="note">Map: OpenStreetMap contributors, CARTO. The map and tiles need internet access and load on your hosted site.</p></div></section>
+
+<section id="frontex" class="rv"><h2>Eastern Mediterranean route: crossings detected in 2026</h2>
+<p class="sub">Cumulative detections of irregular border crossings at EU external borders on this route, from Frontex preliminary data. Frontex states the Libya to Crete corridor was the busiest part of the route in 2026, ahead of the Türkiye land border and the eastern Aegean islands, so the route no longer describes Syrian movements alone.</p>
+<div class="g g2"><div class="card" id="fx"></div>
+<div class="card"><h2 style="font-size:19px">Reading the figures</h2>
+<div class="bar o"><span>Jan to Jul 2025</span><div><i data-v="28068" data-m="40000"></i></div><span>28,068</span></div>
+<div class="bar"><span>Jan to Jul 2026</span><div><i data-v="20232" data-m="40000"></i></div><span>20,232</span></div>
+<div class="bar"><span>W. Balkans Jan-Jul 2026</span><div><i data-v="4910" data-m="40000"></i></div><span>4,910</span></div>
+<span class="bd" data-p="fx7">Source: Frontex, 14 Aug 2026</span>
+<p class="note">Eastern Mediterranean fell 28% year on year over seven months. Western Balkans fell 26%. All Frontex numbers are preliminary EUROSUR data subject to revision.</p></div></div></section>
+
+<section id="returns" class="rv"><h2>Returns and new displacement</h2>
+<p class="sub">Green bars show movement back into Syria. Orange shows new displacement in Yemen. Scales differ by source and period, so compare direction, not size.</p>
+<div class="card">
+<div class="bar gr"><span>Returns since Dec 2024</span><div><i data-v="1800000" data-m="2000000"></i></div><span>1.8M</span></div>
+<div class="bar gr"><span>Jordan returns</span><div><i data-v="196000" data-m="2000000"></i></div><span>196,000+</span></div>
+<div class="bar gr"><span>Lebanon to Syria, Mar-May 2026</span><div><i data-v="444389" data-m="2000000"></i></div><span>444,389</span></div>
+<div class="bar o"><span>Yemen newly displaced</span><div><i data-v="299000" data-m="2000000"></i></div><span>about 299,000</span></div>
+<span class="bd s" data-p="ret18">1.8M: supplied</span> <span class="bd" data-p="jor">Jordan: UNHCR</span> <span class="bd" data-p="leb">Lebanon: GABC via UNHCR</span> <span class="bd s" data-p="yem">Yemen: IOM DTM, supplied</span>
+<p class="note">Jordan and Lebanon figures come from the UNHCR regional update for April and May 2026. Check the 1.8M regional total against the same update before publishing.</p></div></section>
+
+<section id="hosted" class="rv"><h2>Registered Syrian refugees in the region</h2>
+<div class="card">
+<div class="bar"><span>Türkiye</span><div><i data-v="2200000" data-m="2400000"></i></div><span>2.20M</span></div>
+<div class="bar"><span>Egypt, Iraq, Jordan, Lebanon</span><div><i data-v="1570000" data-m="2400000"></i></div><span>1.57M</span></div>
+<span class="bd" data-p="tr">Türkiye: Government of Türkiye via UNHCR</span> <span class="bd" data-p="reg4">Four countries: UNHCR</span>
+<p class="note">The portal gives one combined figure for the four countries, so this page does not split it by country. The portal also notes the registration of Syrian refugees in Lebanon has been suspended.</p></div></section>
+
+<section id="funding" class="rv"><h2>Funding gap: Syria Regional Refugee and Resilience Plan (3RP), 2025</h2>
+<div class="g g2"><div class="card dwrap"><svg class="donut" viewBox="0 0 36 36"><circle class="bgc" cx="18" cy="18" r="15.9155"/><circle class="fg" id="dn" cx="18" cy="18" r="15.9155" stroke-dasharray="0 100"/></svg>
+<div><big>11.6%</big><span style="color:var(--mut)">funded</span><p style="margin-top:10px">Requirements $4.70B<br>Funding $544.1M</p><span class="bd" data-p="fund1">Source: OCHA Humanitarian Action, 9 Mar 2026</span></div></div>
+<div class="card"><h2 style="font-size:19px">Second source, different value</h2><p>The ALNAP State of the Humanitarian System 2026 reports the Syria 3RP received about 10% of required funding in 2025, with a shortfall of US$4.2 billion.</p><span class="bd" data-p="fund2">Source: ALNAP SOHS 2026</span>
+<p class="note">The two sources use different cut-off dates and funding definitions. Both are shown. Neither is a 2026 figure.</p></div></div></section>
+
+<section id="journey" class="rv"><h2>Journey from Aleppo to Berlin</h2>
+<p class="sub">Narrative of the corridor. Steps describe stages only and carry no statistics.</p>
+<div class="steps" id="steps"></div></section>
+
+<section class="rv"><h2>Not shown in this build</h2><div class="card"><p class="sub" style="margin-top:0">These sections need verified datasets that were not available when this page was built. They stay empty rather than show invented values.</p>
+<ul class="pend"><li>Sankey of refugee volumes by country: needs UNHCR Refugee Data Finder asylum applications by origin and destination.</li><li>Refugee burden index and service pressure radars: needs World Bank and UNHCR indicators for housing, schools, health and water, with a stated method for any index.</li><li>Country comparison toggle and Europe arrivals by country: needs Eurostat or EUAA tables.</li><li>Forecast scenarios: no source publishes numeric projections for these three scenarios. Any figure would be an author assumption.</li></ul></div></section>
+
+<section id="lib" class="rv"><h2>Data provenance and verification framework</h2>
+<p class="sub">Confidence follows the brief: government and UN agency sources rate highest, international organisations high, think tanks analytical, news contextual. Links go to each organisation or dataset page. Data last checked: 3 Dec 2026 for the sources named in the badges above.</p>
+<div class="card tw"><table><thead><tr><th>#</th><th>Organisation</th><th>Type</th><th>Confidence</th><th>Link</th></tr></thead><tbody id="lib2"></tbody></table></div></section>
+
+<aside id="pv"><button id="x" aria-label="Close">&times;</button><h4 id="pt"></h4><dl id="pd"></dl></aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const FX='https://www.frontex.europa.eu/media-centre/news/news-release/';
+const P={
+syr9:{t:'Syrians displaced: 9.4M',o:'UNHCR',pub:'Figure supplied by the author',d:'Not re-checked in this build',m:'Check against UNHCR Refugee Data Finder and Global Trends before publishing.',c:'Syria, region',u:'https://www.unhcr.org/refugee-statistics/',s:1},
+yemidp:{t:'Yemen internally displaced: 5.4M',o:'UNHCR',pub:'Figure supplied by the author',d:'Not re-checked in this build',m:'Check against UNHCR Operational Data Portal for Yemen.',c:'Yemen',u:'https://data.unhcr.org',s:1},
+ret18:{t:'Syrians returned since Dec 2024: 1.8M',o:'UNHCR',pub:'Figure supplied by the author. UNHCR regional update, Returns to Syria, April to May 2026, is the matching publication to check.',d:'Update covers to 31 May 2026',m:'Returnee counts combine registered refugee returns and border data.',c:'Syria, neighbouring countries',u:'https://www.unhcr.org/sites/default/files/docs/default/2026-07/unhcr-returns-to-syria-regional-update-April-May-2026_0.pdf',s:1},
+yem:{t:'Newly displaced in Yemen: about 299,000',o:'IOM Displacement Tracking Matrix',pub:'Figure supplied by the author',d:'Not re-checked in this build',m:'DTM tracks movements through field assessments.',c:'Yemen',u:'https://dtm.iom.int/yemen',s:1},
+tr:{t:'Syrians registered by Government of Türkiye: 2.20M',o:'Government of Türkiye, via UNHCR Operational Data Portal',pub:'Syria Regional Refugee Response portal',d:'Portal text retrieved 3 Dec 2026. The live figure updates.',m:'Registration by the Government of Türkiye.',c:'Türkiye',u:'https://data.unhcr.org/en/situations/syria'},
+reg4:{t:'Syrians registered by UNHCR in Egypt, Iraq, Jordan, Lebanon: 1.57M',o:'UNHCR',pub:'Syria Regional Refugee Response portal',d:'Portal text retrieved 3 Dec 2026. The live figure updates.',m:'UNHCR registration. Lebanon registration has been suspended, so counts there are not current.',c:'Egypt, Iraq, Jordan, Lebanon',u:'https://data.unhcr.org/en/situations/syria'},
+jor:{t:'Jordan: more than 196,000 registered refugees returned since 8 Dec 2024',o:'UNHCR',pub:'Regional Update, Returns to Syria, April to May 2026',d:'Data as of 31 May 2026',m:'UNHCR-registered Syrian refugees who returned.',c:'Jordan to Syria',u:'https://www.unhcr.org/sites/default/files/docs/default/2026-07/unhcr-returns-to-syria-regional-update-April-May-2026_0.pdf'},
+leb:{t:'Lebanon to Syria: 444,389 crossings, 2 Mar to 31 May 2026',o:'Syrian General Authority for Border and Customs, cited by UNHCR',pub:'Regional Update, Returns to Syria, April to May 2026',d:'Data as of 31 May 2026',m:'Border crossing estimate. It counts crossings, not verified permanent returns.',c:'Lebanon to Syria',u:'https://www.unhcr.org/sites/default/files/docs/default/2026-07/unhcr-returns-to-syria-regional-update-April-May-2026_0.pdf'},
+fund1:{t:'3RP 2025: requirements $4.70B, funded $544.1M (11.6%)',o:'OCHA, Humanitarian Action',pub:'Syria Regional Refugee and Resilience Plan financials',d:'Page dated 9 Mar 2026',m:'Funding reported to OCHA FTS against plan requirements.',c:'Egypt, Iraq, Jordan, Lebanon, Türkiye',u:'https://humanitarianaction.info/plan/1168'},
+fund2:{t:'3RP 2025: about 10% funded, shortfall US$4.2B',o:'ALNAP',pub:'State of the Humanitarian System 2026, Chapter 1',d:'2026 edition',m:'Based on OCHA FTS, 3RP dashboards and UNHCR data.',c:'Regional',u:'https://alnap.org/help-library/resources/sohs-2026/chapter-1-prioritisation-under-pressure/1-2-who-has-been-prioritised/'},
+fx7:{t:'Frontex detections, Jan to Jul 2026',o:'Frontex',pub:'Preliminary data show irregular border crossings into EU down 37% in first seven months of 2026',d:'14 Aug 2026',m:'Preliminary EUROSUR data as of 4 Aug 2026, subject to revision. Counts detections of irregular border crossings at EU external borders.',c:'EU external borders',u:FX+'frontex-preliminary-data-show-irregular-border-crossings-into-eu-down-37-in-first-seven-months-of-2026-mffdGl'},
+eucorr:{t:'Eastern Mediterranean route',o:'European Council',pub:'Eastern Mediterranean route',d:'Not retrieved in this build. Open the page for the current text.',m:'Policy page describing the route through Türkiye into Greece, Cyprus and Bulgaria.',c:'Türkiye, Greece, Cyprus, Bulgaria',u:'https://www.consilium.europa.eu/en/policies/eastern-mediterranean-route/'},
+frontexm:{t:'Route classification and entry points',o:'Frontex',pub:'Monthly news releases 2026',d:'Latest retrieved: 13 Nov 2026',m:'Frontex groups detections into routes: Eastern, Central and Western Mediterranean, Western Balkans and others.',c:'EU external borders',u:FX+'frontex-irregular-border-crossings-into-the-eu-down-29-in-the-first-ten-months-of-2026-Yj3qp4'}};
+for(const k of ['fx1','fx2','fx3','fx4','fx5','fx6'])P[k]=null;
+const FXD=[['Jan 2026',1900,'frontex-severe-winter-weather-contributes-to-a-60-drop-in-irregular-border-crossings-in-january-SVelBU','13 Feb 2026','around 1,900 arrivals in January'],
+['Jan to Mar',6500,'frontex-irregular-border-crossings-down-40-in-q1-2026-agQvWE','17 Apr 2026','around 6,500 in the first quarter, down 34%'],
+['Jan to Apr',8400,'frontex-irregular-border-crossings-into-the-eu-down-40-in-the-first-four-months-of-2026-MwZAin','2026','around 8,400, down 32%'],
+['Jan to May',11500,'frontex-irregular-border-crossings-into-the-eu-down-40-in-the-first-five-months-of-2026-h4gbBB','2026','around 11,500, down 28%'],
+['Jan to Jul',20232,'frontex-preliminary-data-show-irregular-border-crossings-into-eu-down-37-in-first-seven-months-of-2026-mffdGl','14 Aug 2026','20,232 (28,068 a year earlier), down 28%'],
+['Jan to Oct',38200,'frontex-irregular-border-crossings-into-the-eu-down-29-in-the-first-ten-months-of-2026-Yj3qp4','13 Nov 2026','around 38,200, down 12%']];
+FXD.forEach((r,i)=>{P['fx'+(i+1)]={t:'Eastern Mediterranean, '+r[0]+' 2026: '+r[4],o:'Frontex',pub:'News release',d:r[3],m:'Preliminary detections of irregular border crossings, subject to revision.',c:'Eastern Mediterranean route',u:FX+r[2]}});
+$('#fx').innerHTML='<h2 style="font-size:19px">Cumulative detections, 2026</h2>'+FXD.map((r,i)=>`<div class="bar"><span>${r[0]}</span><div><i data-v="${r[1]}" data-m="40000"></i></div><span>${r[1].toLocaleString()}</span></div><span class="bd" data-p="fx${i+1}">Frontex, ${r[3]}</span>`).join('')+'<p class="note">Cumulative totals cover different periods, so each bar is the running total at that release.</p>';
+const K=[['9.4M','Syrians displaced','syr9',9.4e6],['5.4M','Yemen internally displaced','yemidp',5.4e6],['1.8M','Syrians returned since Dec 2024','ret18',1.8e6],['about 299,000','Newly displaced in Yemen','yem',299000],['2.20M','Syrians registered by Türkiye','tr',2.2e6],['1.57M','Registered in Egypt, Iraq, Jordan, Lebanon','reg4',1.57e6]];
+$('#kpis').innerHTML=K.map(k=>`<div class="card kpi"><b data-to="${k[3]}" data-f="${k[0]}">0</b><span>${k[1]}</span><br><span class="bd ${P[k[2]].s?'s':''}" data-p="${k[2]}">${esc(P[k[2]].o.split(',')[0])}${P[k[2]].s?' (supplied)':''}</span></div>`).join('');
+function fmt(f,v){if(f.startsWith('about'))return 'about '+Math.round(v).toLocaleString();return v>=1e6?(v/1e6).toFixed(f.endsWith('M')&&f.includes('.')?(f.split('.')[1].length-1):1)+'M':Math.round(v).toLocaleString()}
+function count(el){const to=+el.dataset.to,f=el.dataset.f,t0=performance.now();(function s(t){const k=Math.min(1,(t-t0)/1800);el.textContent=k<1?fmt(f,to*(1-Math.pow(1-k,3))):f;if(k<1)requestAnimationFrame(s)})(t0)}
+document.querySelectorAll('.kpi b').forEach(count);
+const TK=[['Frontex: irregular crossings into the EU down 29% in the first ten months of 2026','13 Nov 2026','EU external borders','frontex-irregular-border-crossings-into-the-eu-down-29-in-the-first-ten-months-of-2026-Yj3qp4'],['Frontex: preliminary data show crossings down 37% in first seven months','14 Aug 2026','Eastern Mediterranean','frontex-preliminary-data-show-irregular-border-crossings-into-eu-down-37-in-first-seven-months-of-2026-mffdGl'],['Frontex: irregular border crossings down 37% in the first half of 2026','10 Jul 2026','EU external borders','frontex-irregular-border-crossings-into-the-eu-down-37-in-the-first-half-of-2026-Z5YoLp'],['Frontex: irregular border crossings down 40% in Q1 2026','17 Apr 2026','Eastern Mediterranean','frontex-irregular-border-crossings-down-40-in-q1-2026-agQvWE'],['Frontex: irregular border crossings down 26% in 2025','15 Jan 2026','EU external borders','frontex-irregular-border-crossings-down-26-in-2025-europe-must-stay-prepared-lyKpVb']].map(r=>`<a href="${FX+r[3]}" target="_blank" rel="noopener">${esc(r[0])}<small>${r[1]} | ${r[2]}</small></a>`).join('')+
+`<a href="${P.ret18.u}" target="_blank" rel="noopener">UNHCR: Regional update on returns to Syria, April to May 2026<small>Jul 2026 | Syria, Lebanon, Jordan, Türkiye</small></a><a href="${P.fund2.u}" target="_blank" rel="noopener">ALNAP: Syria and Venezuela plans received only 10% of required funding in 2025<small>2026 | Regional</small></a>`;
+$('#run').innerHTML=TK+TK;
+// map
+const map=L.map('map',{scrollWheelZoom:false}).setView([42,26],5);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap contributors &copy; CARTO',maxZoom:10}).addTo(map);
+const W={Aleppo:[36.2,37.16,'Syria'],Idlib:[35.93,36.63,'Syria'],Damascus:[33.51,36.29,'Syria'],Gaziantep:[37.07,37.38,'Türkiye'],Istanbul:[41.01,28.98,'Türkiye'],Izmir:[38.42,27.14,'Türkiye'],Lesbos:[39.1,26.55,'Greece'],Athens:[37.98,23.73,'Greece'],Skopje:[41.99,21.43,'North Macedonia'],Belgrade:[44.79,20.45,'Serbia'],Budapest:[47.5,19.04,'Hungary'],Vienna:[48.21,16.37,'Austria'],Munich:[48.14,11.58,'Germany'],Berlin:[52.52,13.4,'Germany']};
+const trunk=['Gaziantep','Istanbul','Izmir','Lesbos','Athens','Skopje','Belgrade','Budapest','Vienna','Munich','Berlin'];
+const paths=[['Aleppo',...trunk],['Idlib',...trunk],['Damascus','Aleppo',...trunk]].map(p=>p.map(n=>W[n].slice(0,2)));
+const names=['Aleppo',...trunk];
+for(let i=0;i<names.length-1;i++){const a=W[names[i]],b=W[names[i+1]],aeg=names[i]==='Izmir';
+ L.polyline([a.slice(0,2),b.slice(0,2)],{color:aeg?'#4aa8ff':'#e0b25a',weight:3,opacity:.75,dashArray:aeg?'6 8':null,className:'glow'}).addTo(map).bindTooltip(`<b>Origin:</b> ${names[i]} (${a[2]})<br><b>Transit:</b> ${a[2]===b[2]?'within '+a[2]:a[2]+' to '+b[2]}<br><b>Destination:</b> ${names[names.length-1]} (Germany)${aeg?'<br>Aegean sea crossing':''}`,{sticky:true});}
+['Idlib','Damascus'].forEach(n=>L.polyline([W[n].slice(0,2),n==='Idlib'?W.Gaziantep.slice(0,2):W.Aleppo.slice(0,2)],{color:'#f08a2c',weight:2,opacity:.7}).addTo(map).bindTooltip(`<b>Origin:</b> ${n} (Syria)<br><b>Transit:</b> Türkiye<br><b>Destination:</b> Germany`,{sticky:true}));
+Object.entries(W).forEach(([n,w])=>L.circleMarker([w[0],w[1]],{radius:n==='Berlin'||n==='Aleppo'?7:5,color:'#fff',weight:1,fillColor:['Aleppo','Idlib','Damascus'].includes(n)?'#f08a2c':'#e0b25a',fillOpacity:1}).addTo(map).bindTooltip(`${n}, ${w[2]}`));
+const cv=L.canvas(),PT=[];
+function len(p){let L2=[0];for(let i=1;i<p.length;i++)L2.push(L2[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));return L2}
+const PL=paths.map(len);
+for(let i=0;i<150;i++){PT.push({p:i%3,t:Math.random(),v:.0009+Math.random()*.0009,m:L.circleMarker([0,0],{renderer:cv,radius:2,color:'#ffd9a0',weight:0,fillColor:i%4?'#f0a23c':'#fff',fillOpacity:.9,interactive:false}).addTo(map)})}
+function frame(){PT.forEach(o=>{o.t+=o.v;if(o.t>1)o.t=0;const p=paths[o.p],l=PL[o.p],d=o.t*l[l.length-1];let i=1;while(i<l.length-1&&l[i]<d)i++;const k=(d-l[i-1])/(l[i]-l[i-1]||1);o.m.setLatLng([p[i-1][0]+(p[i][0]-p[i-1][0])*k,p[i-1][1]+(p[i][1]-p[i-1][1])*k])});requestAnimationFrame(frame)}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)frame();
+// Europe entry markers (Frontex route groups)
+const EN=[['Greece',[39.07,22.9],'Eastern Mediterranean route','Aegean islands and land border with Türkiye'],['Cyprus',[35.1,33.4],'Eastern Mediterranean route','Sea arrivals, small share of the route in 2026'],['Bulgaria',[42.7,25.5],'Eastern Mediterranean route','Land border with Türkiye'],['Italy',[41.9,12.5],'Central Mediterranean route','Departures mainly from Libya'],['Malta',[35.9,14.4],'Central Mediterranean route','Central Mediterranean'],['Spain',[40.4,-3.7],'Western Mediterranean route','Departures mainly from Algeria']];
+const EG=L.layerGroup();EN.forEach(e=>L.circleMarker(e[1],{radius:11,color:'#4aa8ff',weight:2,fillColor:'#4aa8ff',fillOpacity:.25}).addTo(EG).bindTooltip(`<b>${e[0]}</b><br>Route: ${e[2]}<br>Pathway: ${e[3]}<br><i>Source: Frontex 2026 releases</i>`));
+$('#tags').innerHTML='<button class="on" id="b1">Corridor</button><button id="b2">Europe entry points</button>';
+$('#b2').onclick=function(){const on=map.hasLayer(EG);on?map.removeLayer(EG):EG.addTo(map);this.classList.toggle('on',!on)};
+// Middle East map
+const mA=L.map('mapA',{scrollWheelZoom:false}).setView([30,41],4);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap contributors &copy; CARTO',maxZoom:9}).addTo(mA);
+const RO={Syria:['Country of origin','#f08a2c'],Yemen:['Country of origin, internal displacement','#f08a2c'],Turkey:['Hosts registered Syrian refugees','#e0b25a'],Lebanon:['Hosts registered Syrian refugees','#e0b25a'],Jordan:['Hosts registered Syrian refugees','#e0b25a'],Iraq:['Hosts registered Syrian refugees','#e0b25a'],Egypt:['Hosts registered Syrian refugees','#e0b25a']};
+const LB=[['Syria',[34.8,38.9]],['Yemen',[15.9,47.6]],['Türkiye',[39,35]],['Lebanon',[33.9,35.9]],['Jordan',[31.2,36.5]],['Iraq',[33,43.7]],['Egypt',[26.8,30.8]]];
+LB.forEach(l=>L.circleMarker(l[1],{radius:4,color:'#fff',weight:1,fillColor:'#e0b25a',fillOpacity:1}).addTo(mA).bindTooltip(l[0],{permanent:true,direction:'right',offset:[6,0]}));
+fetch('https://raw.githubusercontent.com/johan/world.geo.json/master/countries.geo.json').then(r=>r.json()).then(g=>L.geoJSON(g,{style:f=>RO[f.properties.name]?{color:RO[f.properties.name][1],weight:1.5,fillColor:RO[f.properties.name][1],fillOpacity:.3}:{color:'#2c3b57',weight:.6,fillOpacity:0},onEachFeature:(f,l)=>{const r=RO[f.properties.name];if(r)l.bindTooltip('<b>'+f.properties.name+'</b><br>'+r[0],{sticky:true})}}).addTo(mA)).catch(()=>console.warn('GeoJSON not loaded'));
+// Sea routes
+const mB=L.map('mapB',{scrollWheelZoom:false}).setView([36,19],5);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap contributors &copy; CARTO',maxZoom:9}).addTo(mB);
+const SR=[
+['Aegean crossing: Ayvalik to Lesbos','Eastern Mediterranean route',[[39.31,26.69],[39.1,26.55]],'#4aa8ff'],
+['Aegean crossing: Cesme to Chios','Eastern Mediterranean route',[[38.32,26.3],[38.37,26.14]],'#4aa8ff'],
+['Aegean crossing: Bodrum to Kos','Eastern Mediterranean route',[[37.04,27.43],[36.89,27.29]],'#4aa8ff'],
+['Eastern Libya to Crete','Eastern Mediterranean route',[[32.08,23.97],[34,24.4],[35.2,24.8]],'#f08a2c'],
+['Libya to Italy','Central Mediterranean route',[[32.93,12.08],[34.3,12.5],[35.5,12.6]],'#e0b25a'],
+['Algeria to Balearic Islands','Western Mediterranean route',[[36.8,3.0],[38,2.7],[39.3,2.9]],'#3fbf6a']];
+const BT=[];
+SR.forEach(r=>{L.polyline(r[2],{color:r[3],weight:2.5,opacity:.8,dashArray:'6 8'}).addTo(mB).bindTooltip('<b>'+r[0]+'</b><br>'+r[1]+'<br><i>Source: Frontex 2026 releases. Landing points vary.</i>',{sticky:true});
+ r[2].forEach((pt,i)=>{if(i===0||i===r[2].length-1)L.circleMarker(pt,{radius:4,color:'#fff',weight:1,fillColor:r[3],fillOpacity:1}).addTo(mB)});
+ const l=len(r[2]);for(let i=0;i<5;i++)BT.push({p:r[2],l,t:Math.random(),v:.004+Math.random()*.003,m:L.circleMarker([0,0],{radius:3.5,color:'#fff',weight:1,fillColor:r[3],fillOpacity:1,interactive:false}).addTo(mB)})});
+L.circleMarker([35.1,33.4],{radius:10,color:'#4aa8ff',weight:2,fillOpacity:.2}).addTo(mB).bindTooltip('<b>Cyprus</b><br>Sea arrivals, small share of the Eastern Mediterranean route in 2026<br><i>Source: Frontex</i>');
+function bframe(){BT.forEach(o=>{o.t+=o.v;if(o.t>1)o.t=0;const p=o.p,l=o.l,d=o.t*l[l.length-1];let i=1;while(i<l.length-1&&l[i]<d)i++;const k=(d-l[i-1])/(l[i]-l[i-1]||1);o.m.setLatLng([p[i-1][0]+(p[i][0]-p[i-1][0])*k,p[i-1][1]+(p[i][1]-p[i-1][1])*k])});requestAnimationFrame(bframe)}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)bframe();
+// reveal + bars
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('.bar i').forEach(i=>i.style.width=(+i.dataset.v/+i.dataset.m*100)+'%');if(e.target.id==='funding')$('#dn').setAttribute('stroke-dasharray','11.6 88.4');if(e.target.id==='journey')walk();io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(s=>io.observe(s));
+const J=[['Conflict','Violence and insecurity force families to leave home.'],['Internal displacement','Many move within Syria or Yemen before any border.'],['Türkiye','Syria\u2019s largest host country for registered refugees.'],['Aegean crossing','Sea journeys from the Turkish coast to Greek islands.'],['Greece','First EU arrival point on this route.'],['Western Balkans','Transit through North Macedonia, Serbia and onward.'],['Germany','A main destination country in northern Europe.']];
+$('#steps').innerHTML=J.map((s,i)=>`<div class="st"><b>${i+1}</b>${s[0]}<div style="color:var(--mut);font-size:12px;margin-top:6px">${s[1]}</div></div>`).join('');
+function walk(){const el=[...document.querySelectorAll('.st')];let i=0;(function s(){el.forEach((e,j)=>e.classList.toggle('on',j<=i));i=(i+1)%(el.length+2);if(i===0)el.forEach(e=>e.classList.remove('on'));setTimeout(s,1400)})()}
+// provenance panel
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=P[b.dataset.p];if(!p)return;$('#pt').textContent=p.t;$('#pd').innerHTML=`<dt>SOURCE</dt><dd>${esc(p.o)}</dd><dt>PUBLICATION</dt><dd>${esc(p.pub)}</dd><dt>LAST UPDATED</dt><dd>${esc(p.d)}</dd><dt>METHODOLOGY</dt><dd>${esc(p.m)}</dd><dt>COVERAGE</dt><dd>${esc(p.c)}</dd><dt>LINK</dt><dd><a href="${esc(p.u)}" target="_blank" rel="noopener" style="color:var(--gold)">Open source</a></dd>${p.s?'<dt>STATUS</dt><dd style="color:var(--or)">Supplied by the author, not re-checked here</dd>':''}`;$('#pv').classList.add('on')});
+$('#x').onclick=()=>$('#pv').classList.remove('on');
+// library
+const LIB=[['UNHCR Refugee Data Finder','UN agency','https://www.unhcr.org/refugee-statistics/'],['UNHCR Operational Data Portal','UN agency','https://data.unhcr.org'],['UNHCR Syria Regional Refugee Response','UN agency','https://data.unhcr.org/en/situations/syria'],['UNHCR Global Trends','UN agency','https://www.unhcr.org/global-trends'],['IOM','Intl organisation','https://www.iom.int'],['IOM Displacement Tracking Matrix','Intl organisation','https://dtm.iom.int'],['IOM Yemen DTM','Intl organisation','https://dtm.iom.int/yemen'],['UN OCHA','UN agency','https://www.unocha.org'],['Humanitarian Data Exchange','UN agency','https://data.humdata.org'],['ReliefWeb','UN agency','https://reliefweb.int'],['European Council: Eastern Mediterranean route','Government/EU','https://www.consilium.europa.eu/en/policies/eastern-mediterranean-route/'],['European Council: Migration routes, facts and figures','Government/EU','https://www.consilium.europa.eu/en/policies/irregular-migration-to-the-eu-routes-facts-and-figures/'],['European Commission: Facility for Refugees in Türkiye','Government/EU','https://neighbourhood-enlargement.ec.europa.eu'],['EUAA','Government/EU','https://euaa.europa.eu'],['Frontex','Government/EU','https://www.frontex.europa.eu'],['World Bank','Intl organisation','https://www.worldbank.org'],['World Bank: Forced displacement','Intl organisation','https://www.worldbank.org/en/topic/forced-displacement'],['OECD Migration','Intl organisation','https://www.oecd.org/migration'],['CSIS','Think tank','https://www.csis.org'],['Migration Policy Institute','Think tank','https://www.migrationpolicy.org'],['Brookings','Think tank','https://www.brookings.edu'],['Chatham House','Think tank','https://www.chathamhouse.org'],['International Crisis Group','Think tank','https://www.crisisgroup.org'],['Türkiye Directorate of Migration Management','Government','https://en.goc.gov.tr'],['BAMF (Germany)','Government','https://www.bamf.de'],['Eurostat migration statistics','Government/EU','https://ec.europa.eu/eurostat'],['ALNAP','Think tank','https://alnap.org'],['Reuters','News','https://www.reuters.com/world/'],['BBC News','News','https://www.bbc.com/news'],['Associated Press','News','https://apnews.com'],['Financial Times','News','https://www.ft.com'],['The Economist','News','https://www.economist.com'],['Al Jazeera','News','https://www.aljazeera.com']];
+const CF={'UN agency':'Highest','Government':'Highest','Government/EU':'Highest','Intl organisation':'High','Think tank':'Analytical','News':'Contextual'};
+$('#lib2').innerHTML=LIB.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r[0])}</td><td>${r[1]}</td><td>${CF[r[1]]}</td><td><a href="${r[2]}" target="_blank" rel="noopener">Open</a></td></tr>`).join('');
+</script></body></html>
