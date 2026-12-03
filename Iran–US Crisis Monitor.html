@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Iran–US Crisis Monitor</title>
+<style>
+:root{--bg:#000;--panel:#111;--ink:#ece8de;--mute:#9d9d96;--line:#2c2c2c;--brass:#d4ac52;--flare:#ff5a36;--tide:#5fb3b0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:700;margin:0}
+h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.05;letter-spacing:-.01em}
+h2{font-size:1.4rem;margin-bottom:.8rem}
+main{max-width:1100px;margin:0 auto;padding:0 18px 60px}
+.ticker{overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--line);background:var(--panel);font-size:13px;color:var(--mute)}
+.ticker div{display:inline-block;padding:8px 0;animation:tk 60s linear infinite}
+.ticker span{margin:0 28px}.ticker b{color:var(--brass)}
+@keyframes tk{to{transform:translateX(-50%)}}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;padding:36px 0 18px}
+.hero p{color:var(--mute);max-width:52ch}
+.globe{width:100%;max-width:340px;justify-self:center}
+.note{font-size:12.5px;color:var(--mute);border-left:3px solid var(--brass);padding:4px 10px;margin:14px 0}
+section{margin-top:40px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--panel);padding:12px 14px;border-radius:6px}
+.kpi b{display:block;font:700 1.6rem Georgia,serif;color:var(--brass)}.kpi small{color:var(--mute)}
+.rings{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;text-align:center}
+.ring svg{width:110px;height:110px}.ring text{fill:var(--ink);font:700 22px Georgia,serif}
+.ring small{display:block;color:var(--mute)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.box{background:var(--panel);border-radius:8px;padding:16px}
+.mapwrap svg{width:100%;height:auto;display:block;background:#000;border-radius:6px}
+.layers{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+button,select{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:5px;padding:6px 11px;cursor:pointer}
+button:hover,button[aria-pressed="true"],button.on{background:var(--brass);color:#14202a;border-color:var(--brass)}
+button:focus-visible{outline:2px solid var(--tide);outline-offset:2px}
+.pulse{animation:pl 2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pl{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}
+.flight{stroke-dasharray:6 8;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.tl{border-left:2px solid var(--line);margin-left:6px}
+.tl details{padding:8px 0 8px 16px;position:relative}
+.tl details::before{content:"";position:absolute;left:-7px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--brass)}
+.tl summary{cursor:pointer;font-weight:600}.tl p{margin:6px 0 0;color:var(--mute)}.tl ul{margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:14px}.tl li{margin:6px 0}.tl li b{color:var(--ink)}.out{max-height:520px;overflow:auto}
+.sc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.sc button{text-align:left;padding:12px}.sc b{display:block}
+.bar{height:8px;background:var(--line);border-radius:4px;margin:8px 0 2px;overflow:hidden}.bar i{display:block;height:100%;background:var(--flare);transition:width .6s}
+.mil{display:grid;gap:8px}.mil div{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:center;font-size:13px}
+.out{min-height:140px;white-space:pre-wrap;font-family:Georgia,serif;font-size:15.5px}
+.src{columns:2;color:var(--mute);font-size:13px}.src b{color:var(--ink)}.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}.fg .box h3{margin:0 0 6px;font:700 1.05rem Georgia,serif;color:var(--brass)}.fg ul{margin:0;padding-left:18px;color:var(--mute);font-size:14px}.fg li{margin:4px 0}.fg small{color:var(--mute);display:block;margin-top:8px;font-size:12px}.lk{columns:2;font-size:13px;padding-left:0;list-style:none;margin:0}.lk li{margin:3px 0;break-inside:avoid}.lk a{color:var(--tide)}
+@media(max-width:760px){.hero,.row2{grid-template-columns:1fr}.src{columns:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<div class="ticker"><div id="tk"></div></div>
+<main>
+<div class="hero"><div>
+<h1>Iran–US Crisis Monitor</h1>
+<p>One screen for the military, nuclear, maritime, economic, humanitarian and diplomatic threads of the Gulf crisis, with scenarios you can switch and a briefing you can generate.</p>
+<p class="note">Figures and probabilities are the ones supplied in your brief. Nothing here is a live feed, and I have not independently verified them. Counters animate for display only. Check the source list before relying on any number.</p>
+</div>
+<svg class="globe" viewBox="0 0 200 200" aria-label="Rotating globe"><defs><clipPath id="gc"><circle cx="100" cy="100" r="86"/></clipPath></defs>
+<circle cx="100" cy="100" r="86" fill="#000" stroke="var(--tide)"/>
+<g clip-path="url(#gc)" stroke="var(--tide)" fill="none" opacity=".55"><g id="mer"></g><ellipse cx="100" cy="100" rx="86" ry="30"/><ellipse cx="100" cy="100" rx="86" ry="62"/><line x1="14" x2="186" y1="100" y2="100"/></g>
+<circle cx="112" cy="84" r="4" fill="var(--flare)"/><circle class="pulse" cx="112" cy="84" r="4" fill="var(--flare)"/></svg></div>
+
+<section><h2>Risk index</h2><div class="rings" id="rings"></div></section>
+<section><h2>Key figures</h2><div class="kpis" id="kpis"></div></section>
+
+<section><h2>Strategic map</h2><div class="box mapwrap">
+<div class="layers" id="layers"></div>
+<svg viewBox="0 0 680 560" id="map" role="img" aria-label="Map of Iran and the Gulf region"><g id="geo"></g>
+
+
+
+<g id="lyr-energy"></g>
+<g id="lyr-naval"><path id="lane" fill="none" stroke="var(--tide)" stroke-width="2" stroke-dasharray="3 6" stroke-linejoin="round"/><g id="ships"></g></g>
+<g id="lyr-missile"></g>
+<g id="lyr-mil"></g><g id="lyr-nuc"></g><g id="lyr-dip"></g><g id="lyr-hum"></g>
+<g id="pts"></g></svg><p class="note">Coastlines and borders are an approximate outline drawn from latitude/longitude points, not survey-grade data. Strike arcs and the shipping lane are illustrative, not tracked movements.</p></div></section>
+
+<section class="row2"><div class="box"><h2>Risk radar</h2><svg viewBox="0 0 300 280" id="radar" role="img" aria-label="Radar chart of six risk dimensions"></svg></div>
+<div class="box"><h2>Military balance</h2><div class="mil" id="mil"></div><p class="note">Bars are readiness placeholders, not order-of-battle data. Replace them with sourced figures.</p></div></section>
+
+<section><h2>Scenario simulator</h2><div class="sc" id="sc"></div>
+<div class="box" style="margin-top:12px"><b id="scn"></b><div class="bar"><i id="scb"></i></div><small id="scd" style="color:var(--mute)"></small></div></section>
+
+<section><h2>Conflict timeline</h2><div class="tl" id="tl"></div><p class="note">Dates come from OCHA, ACAPS, IAEA, Treasury/OFAC summaries and press reports retrieved 3 Dec 2026. Items marked “per your brief” have no date in the source brief. Not independently verified.</p></section>
+
+<section><h2>Executive briefing</h2><div class="box">
+<div class="layers" id="bl"></div><div class="out" id="out">Choose a length to generate a briefing.</div></div></section>
+
+<section><h2>Government and UN source briefings</h2>
+<p class="note">Retrieved 3 Dec 2026. CENTCOM, State, OFAC, OCHA, ISW and IAEA pages blocked automated access, so these summaries come from law-firm notes, wire reports, UN News and arms-control press reporting on those sources. Open the primary links below to confirm.</p>
+<div class="fg">
+<div class="box"><h3>Treasury / OFAC: Operation Economic Outcast</h3><ul><li>24 Aug: determinations covering five more Iranian sectors, nearly 60 designations, five general licenses suspended.</li><li>8 Sep: 36 aviation designations; three aviation authorizations and GL J-1 suspended. Wind-down licenses expired 23 Sep.</li><li>10 Sep: specific-license applications now presumed denied, with narrow safety exceptions.</li><li>14 Sep: Russia's VTB Bank designated under EO 13902.</li><li>29 Sep: 10 designations for MODAFL weapons procurement. 1 Oct: automotive and rail sectors targeted.</li></ul><small>Via Skadden, Morgan Lewis, Foley, Baker McKenzie summaries.</small></div>
+<div class="box"><h3>IAEA Board and safeguards</h3><ul><li>Board found Iran non-compliant in June 2026 (resolution GOV/2026/40).</li><li>September: Board voted to report Iran to the UN Security Council. Russia and China opposed, so council action is seen as unlikely.</li><li>DG briefed the Council on 27 Oct. Board met 18–20 Nov.</li><li>Grossi told the Board the only inspections last quarter were at undamaged Bushehr. The Agency cannot verify the status of the bombed sites.</li><li>Iran says attacks on safeguarded facilities caused the disruption.</li></ul><small>Via IAEA reports GOV/2026/33 and /50, Reuters, Arms Control Association.</small></div>
+<div class="box"><h3>UN OCHA humanitarian updates</h3><ul><li>Nine updates issued since March. A temporary ceasefire was announced 7 April, but conditions kept worsening.</li><li>OCHA released US$12 million from CERF in the spring.</li><li>30 Jul: OCHA said consequences were "worsening by the day". Mid-Sep: supplies critically low, funding short, access constrained.</li><li>14 Sep: UN human rights investigators urged an end to hostilities after US strikes killed civilians.</li><li>29 Sep: the UN Resident Coordinator said sanctions affect partners and operations.</li></ul><small>Via UN News, ReliefWeb, UNOG. WHO's 15 Sep report lists 3,375 deaths and 33,806 injured in Iran, consistent with this dashboard's rounded figures.</small></div>
+<div class="box"><h3>CENTCOM and State Department</h3><ul><li>17 Nov: CENTCOM called an IRGC claim of a drone strike on a US radar in Bahrain false.</li><li>18 Nov: Secretary Rubio said he saw no imminent threat.</li></ul><small>Seen only as social posts quoted by JNS. Check centcom.mil and state.gov for full releases.</small></div>
+<div class="box"><h3>Think tanks and finance</h3><ul><li>Not retrieved: World Bank, CSIS, ISW, Chatham House, CFR and IISS pages. Their links are listed below for you to open.</li></ul></div>
+</div>
+<h2 style="margin-top:22px">Primary source links</h2><div class="box"><ul class="lk" id="lk"></ul></div></section>
+<section><h2>Source list from the original brief</h2><div class="box src">
+<b>Government:</b> U.S. CENTCOM, State Department, Treasury OFAC, U.S. Virtual Embassy Iran<br>
+<b>UN:</b> OCHA, Security Council, UN humanitarian reporting<br>
+<b>Nuclear:</b> IAEA Board, safeguards and monitoring reports<br>
+<b>Finance:</b> World Bank, MENA Economic Update<br>
+<b>Think tanks:</b> CSIS, ISW, Critical Threats Project, Chatham House, CFR, IISS<br>
+<b>News:</b> Reuters, AP, FT, Bloomberg, Al Jazeera, WSJ, The Economist, BBC Monitoring</div></section>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};
+var risks={"Military escalation":74,"Maritime security":82,"Nuclear escalation":61,"Economic disruption":68,"Humanitarian pressure":72,"Diplomatic resolution":35};
+var base=Object.assign({},risks);
+// ticker
+var heads=["Hormuz transit delays persist","Insurance premiums stay elevated","IAEA monitoring concerns under review","UN Security Council activity continues","Regional GDP forecast −2.1%","Mediation by Oman and Qatar ongoing"];
+var tk=heads.map(function(h){return "<span><b>●</b> "+h+"</span>"}).join("");$("tk").innerHTML=tk+tk;
+// globe meridians
+var m="";for(var i=1;i<6;i++){m+='<ellipse cx="100" cy="100" rx="'+(i*14)+'" ry="86">'+'<animate attributeName="rx" values="'+(i*14)+';'+(86-i*14)+';'+(i*14)+'" dur="'+(8+i)+'s" repeatCount="indefinite"/></ellipse>'}$("mer").innerHTML=m;
+// KPIs
+var k=[["Conflict duration",279,"days"],["People affected",3.8,"million+"],["Civilian fatalities",3300,"+"],["Civilian injuries",33000,"+"],["Infrastructure damaged",149000,"+"],["Schools impacted",1500,"+"],["Health facilities impacted",240,"+"],["Regional GDP forecast",-2.1,"%"],["Patriot inventory used",65,"%+"]];
+$("kpis").innerHTML=k.map(function(x,i){return '<div class="kpi"><b data-i="'+i+'">0</b><small>'+x[0]+' ('+x[2]+')</small></div>'}).join("");
+function count(){document.querySelectorAll(".kpi b").forEach(function(el){var v=k[el.dataset.i][1],t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/1600),n=v*p;el.textContent=(Number.isInteger(v)?Math.round(n).toLocaleString():n.toFixed(1))})(t0);var h=function(t){var p=Math.min(1,(t-t0)/1600),n=v*p;el.textContent=(Number.isInteger(v)?Math.round(n).toLocaleString():n.toFixed(1));if(p<1)requestAnimationFrame(h)};requestAnimationFrame(h)})}
+count();
+// rings
+function rings(){$("rings").innerHTML=Object.keys(risks).map(function(n){var v=risks[n],c=2*Math.PI*44,col=n.indexOf("Diplo")==0?"var(--tide)":v>75?"var(--flare)":"var(--brass)";return '<div class="ring"><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="44" fill="none" stroke="var(--line)" stroke-width="9"/><circle cx="55" cy="55" r="44" fill="none" stroke="'+col+'" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+(c*v/100)+' '+c+'" transform="rotate(-90 55 55)" style="transition:stroke-dasharray .8s"/><text x="55" y="63" text-anchor="middle">'+v+'</text></svg><small>'+n+'</small></div>'}).join("");radar()}
+function radar(){var n=Object.keys(risks),cx=150,cy=140,R=100,g="";[.25,.5,.75,1].forEach(function(s){g+='<polygon fill="none" stroke="var(--line)" points="'+n.map(function(_,i){var a=i*Math.PI*2/6-Math.PI/2;return (cx+R*s*Math.cos(a))+','+(cy+R*s*Math.sin(a))}).join(" ")+'"/>'});
+var pts=n.map(function(x,i){var a=i*Math.PI*2/6-Math.PI/2,r=R*risks[x]/100;return (cx+r*Math.cos(a))+','+(cy+r*Math.sin(a))}).join(" ");
+g+='<polygon points="'+pts+'" fill="var(--flare)" fill-opacity=".3" stroke="var(--flare)" stroke-width="2"/>';
+n.forEach(function(x,i){var a=i*Math.PI*2/6-Math.PI/2,r=R*risks[x]/100;g+='<circle cx="'+(cx+r*Math.cos(a))+'" cy="'+(cy+r*Math.sin(a))+'" r="4" fill="var(--flare)"><title>'+x+': '+risks[x]+'/100</title></circle><text x="'+(cx+(R+16)*Math.cos(a))+'" y="'+(cy+(R+16)*Math.sin(a)+4)+'" font-size="10" fill="var(--mute)" text-anchor="middle">'+x.split(" ")[0]+'</text>'});$("radar").innerHTML=g}
+rings();
+// map
+var P=[["Tehran",330,95,"dip"],["Natanz",360,150,"nuc"],["Isfahan",330,175,"nuc"],["Bandar Abbas",500,235,"mil"],["Qeshm Island",530,250,"mil"],["Strait of Hormuz",545,215,"naval"],["Al Udeid Air Base",245,255,"mil"],["Al Ali Salem Air Base",150,150,"mil"],["Bahrain naval sector",215,235,"mil"],["UAE maritime corridor",410,300,"naval"]];
+$("pts").innerHTML=P.map(function(p){return '<g><circle class="pulse" cx="'+p[1]+'" cy="'+p[2]+'" r="5" fill="var(--flare)"/><circle cx="'+p[1]+'" cy="'+p[2]+'" r="4" fill="var(--ink)"/><text x="'+(p[1]+8)+'" y="'+(p[2]+4)+'" font-size="11" fill="var(--ink)">'+p[0]+'</text><title>'+p[0]+'</title></g>'}).join("");
+var W=32,H=35,xy=function(a){return[(a[0]-43.5)*W,(39.5-a[1])*H]},f=function(n){return n.toFixed(1)};
+var Z=function(c){return 'M'+c.map(function(a){var p=xy(a);return f(p[0])+' '+f(p[1])}).join('L')+'Z'};
+var NB=[[48,30],[47.7,31],[47.6,32.2],[46.2,33.1],[45.6,34],[46.1,35],[45.5,35.8],[45.2,36.6],[44.6,37.2],[44.2,38.2],[44,39.4],[44.8,39.7],[45.6,38.95],[47.4,39.4],[48.2,38.9],[48.9,38.43]];
+var CC=[[49.4,37.5],[49.9,37.45],[50.8,36.9],[51.8,36.7],[53,36.9],[53.9,37.35]];
+var EB=[[54.7,37.4],[56,38.1],[57.3,37.7],[58.3,37.6],[59.4,37.3],[60.3,36.5],[61.2,36.6],[60.9,35.6],[60.9,34.5],[60.5,33.6],[60.9,33],[60.8,31.5],[61.8,31.4],[61,29.8],[62.4,29.4],[61.8,28],[62.8,27.3],[63.2,26.6],[62.3,25.7],[61.6,25.2]];
+var SC=[[61.6,25.2],[59.5,25.4],[57.8,25.7],[57.1,27],[56.3,27.2],[54.9,26.55],[53.5,26.9],[52.6,27.5],[51.3,28.1],[50.8,28.95],[50.2,30],[49.2,30.45],[48.6,30.1],[48,30]];
+var AB=[[48.4,29.3],[48.8,28.2],[49.6,27.2],[50,26.4],[50.8,24.7],[50.85,25.4],[51.25,26.15],[51.55,25.4],[51.6,24.4],[54,24.3],[55.3,25.3],[56,26.1],[56.35,26.4],[56.4,25.5],[56.35,25.1],[56.7,24.4],[58.6,23.6],[58.6,23],[63.5,23],[63.5,25]];
+var iran=NB.concat(CC,EB,SC.slice(1)),gulf=SC.concat(AB),cas=[[48.9,38.43]].concat(CC,[[53.9,38],[53.4,40.5],[49.6,40.5],[49,39.6]]);
+var g='<rect width="680" height="560" fill="#1b1b1b"/><path d="'+Z(cas)+'" fill="#000"/><path d="'+Z(gulf)+'" fill="#000"/>';
+for(var lo=44;lo<=64;lo+=2)g+='<path d="M'+f(xy([lo,0])[0])+' 0V560" stroke="#2a2a2a" stroke-width=".5"/>';
+for(var la=24;la<=39;la+=3)g+='<path d="M0 '+f(xy([44,la])[1])+'H680" stroke="#2a2a2a" stroke-width=".5"/>';
+g+='<path d="'+Z(iran)+'" fill="#2e2b25" stroke="#b9a77a" stroke-width="1.3" stroke-linejoin="round"/>';
+var q=xy([55.9,26.8]);g+='<ellipse cx="'+f(q[0])+'" cy="'+f(q[1])+'" rx="15" ry="4" fill="#2e2b25" stroke="#b9a77a" transform="rotate(-12 '+f(q[0])+' '+f(q[1])+')"/>';
+var tx=function(t,lo,la,c,s,it){var p=xy([lo,la]);return '<text x="'+f(p[0])+'" y="'+f(p[1])+'" fill="'+c+'" font-size="'+s+'" letter-spacing="1.5" font-style="'+(it?'italic':'normal')+'">'+t+'</text>'};
+g+=tx('IRAN',52.6,32.6,'#8c8470',22)+tx('IRAQ',43.8,33.5,'#666',10)+tx('SAUDI ARABIA',45.5,26,'#666',10)+tx('AFGHANISTAN',61.3,34.2,'#666',10)+tx('PAKISTAN',62.3,27.9,'#666',10)+tx('TURKMENISTAN',57.2,38.9,'#666',10)+tx('Persian Gulf',52,26.9,'#4f7183',11,1)+tx('Gulf of Oman',58.2,25,'#4f7183',11,1)+tx('Caspian Sea',50.4,39.1,'#4f7183',11,1);
+$("geo").innerHTML=g;
+var N=[['Tehran',51.39,35.69,9,4],['Natanz',51.73,33.72,9,4],['Isfahan',51.67,32.65,9,4],['Bandar Abbas',56.27,27.18,9,-6],['Qeshm Island',55.9,26.8,-9,14,'end'],['Strait of Hormuz',56.6,26.45,10,14],['Al Udeid Air Base',51.31,25.12,9,4],['Al Ali Salem Air Base',47.52,29.35,9,4],['Bahrain naval sector',50.6,26.2,-9,-4,'end'],['UAE maritime corridor',56.4,25.3,10,6]];
+var lb=function(t,x,y,dx,dy,an,c){return '<text x="'+f(x+dx)+'" y="'+f(y+dy)+'" text-anchor="'+(an||'start')+'" font-size="11" fill="'+c+'" stroke="#000" stroke-width="3" paint-order="stroke">'+t+'</text>'};
+$("pts").innerHTML=N.map(function(n){var p=xy(n.slice(1));return '<g><circle class="pulse" cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="5" fill="var(--flare)"/><circle cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="3.5" fill="#f1ece0"/>'+lb(n[0],p[0],p[1],n[3],n[4],n[5],'#e9e4d8')+'<title>'+n[0]+'</title></g>'}).join('');
+var EN=[['Abadan refinery',48.27,30.34,-9,4,'end'],['Kharg Island',50.33,29.23,10,18],['Asaluyeh / South Pars',52.6,27.48,9,-6],['Ras Tanura',50.16,26.64,-9,-12,'end']];
+$("lyr-energy").innerHTML=EN.map(function(n){var p=xy(n.slice(1));return '<circle cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="6" fill="none" stroke="var(--brass)" stroke-width="2"/>'+lb(n[0],p[0],p[1],n[3],n[4],n[5],'#c9a24b')}).join('');
+var AR2=[[[50.6,26.2],[51.67,32.65],50,0],[[51.31,25.12],[56.27,27.18],0,-70]];
+$("lyr-missile").innerHTML=AR2.map(function(a){var p=xy(a[0]),r=xy(a[1]);return '<path class="flight" d="M'+f(p[0])+' '+f(p[1])+'Q'+f((p[0]+r[0])/2+a[2])+' '+f((p[1]+r[1])/2+a[3])+' '+f(r[0])+' '+f(r[1])+'" fill="none" stroke="var(--flare)" stroke-width="2"/>'}).join('');
+var ld='M'+[[58,24.7],[57,25.9],[56.6,26.55],[55.5,26.3],[54,26],[52.3,26.7],[51.5,27.1]].map(function(a){var p=xy(a);return f(p[0])+' '+f(p[1])}).join('L');
+$("lane").setAttribute('d',ld);
+var sh="";for(var i=0;i<4;i++)sh+='<circle r="4" fill="var(--tide)"><animateMotion dur="'+(9+i*2)+'s" begin="-'+(i*2.5)+'s" repeatCount="indefinite" path="'+ld+'"/></circle>';$("ships").innerHTML=sh;
+var L=[["lyr-missile","Missile strikes"],["lyr-naval","Naval activity"],["lyr-energy","Energy infrastructure"]];
+$("layers").innerHTML=L.map(function(l){return '<button aria-pressed="true" data-l="'+l[0]+'">'+l[1]+'</button>'}).join("");
+$("layers").onclick=function(e){var b=e.target.closest("button");if(!b)return;var on=b.getAttribute("aria-pressed")!="true";b.setAttribute("aria-pressed",on);$(b.dataset.l).style.display=on?"":"none"};
+// military
+var mil=[["U.S. air & missile defense",78],["U.S. naval forces",70],["IRGC missile inventory",55],["IRGC naval/coastal",62],["Drone capability",66]];
+$("mil").innerHTML=mil.map(function(x){return '<div><span>'+x[0]+'</span><span class="bar"><i style="width:'+x[1]+'%;background:var(--brass)"></i></span></div>'}).join("");
+// scenarios
+var S=[["A","Negotiated settlement",30,"Medium",{"Military escalation":-18,"Maritime security":-20,"Nuclear escalation":-12,"Economic disruption":-14,"Humanitarian pressure":-10,"Diplomatic resolution":40}],["B","Managed competition",40,"High",{"Military escalation":-5,"Maritime security":-6,"Nuclear escalation":0,"Economic disruption":-3,"Humanitarian pressure":0,"Diplomatic resolution":10}],["C","Regional escalation",20,"Very high",{"Military escalation":16,"Maritime security":10,"Nuclear escalation":18,"Economic disruption":14,"Humanitarian pressure":14,"Diplomatic resolution":-15}],["D","Major maritime crisis",10,"Extreme",{"Military escalation":18,"Maritime security":17,"Nuclear escalation":10,"Economic disruption":25,"Humanitarian pressure":15,"Diplomatic resolution":-20}]];
+$("sc").innerHTML=S.map(function(s,i){return '<button data-i="'+i+'"><b>'+s[0]+'. '+s[1]+'</b>'+s[2]+'% probability · impact '+s[3]+'</button>'}).join("");
+function pick(i){var s=S[i];Object.keys(base).forEach(function(n){risks[n]=Math.max(0,Math.min(100,base[n]+s[4][n]))});$("scn").textContent="Scenario "+s[0]+": "+s[1];$("scb").style.width=s[2]*2.5+"%";$("scd").textContent="Probability "+s[2]+"% of this brief's scenario set. Risk scores above are recalculated with fixed illustrative offsets, not a model.";document.querySelectorAll("#sc button").forEach(function(b){b.classList.toggle("on",b.dataset.i==i)});rings()}
+$("sc").onclick=function(e){var b=e.target.closest("button");if(b)pick(b.dataset.i)};pick(1);
+// timeline
+var T=[["Prelude","Indirect talks in Oman, nuclear negotiations, rising regional tension."],["Opening strikes","Operation Epic Fury and major engagements in a regional air campaign."],["Nuclear crisis","IAEA monitoring concerns, safeguards discussions, facility monitoring developments."],["Hormuz crisis","Commercial shipping disruption, surging insurance premiums, maritime security operations."],["Economic shock","Supply chain interruptions, reduced trade, regional GDP contraction."],["Diplomatic response","UN Security Council activity, regional mediation, international negotiations."]];
+$("tl").innerHTML=T.map(function(t,i){return '<details'+(i==0?' open':'')+'><summary>Phase '+(i+1)+': '+t[0]+'</summary><p>'+t[1]+'</p></details>'}).join("");
+// briefing
+var B={"30 seconds":"Risk is elevated across military, maritime and humanitarian dimensions. Hormuz is the sharpest pressure point. Diplomatic resolution is rated low, at 35 of 100.","1 minute":"The crisis is 279 days old, with 3,300+ civilian deaths reported and 3.8 million+ people affected. Maritime risk is highest at 82 of 100, driven by shipping disruption and insurance costs. Nuclear risk sits at 61 as monitoring concerns continue. The brief puts managed competition most likely at 40%, with negotiated settlement at 30%.","5 minutes":"Situation: Since the opening strikes, the conflict has moved through nuclear, maritime and economic phases. Humanitarian figures cited include 33,000+ injuries, 149,000+ damaged civilian structures, 1,500+ schools and 240+ health facilities affected.\n\nEconomy: Regional GDP is forecast at −2.1%, with energy exports, air traffic and tourism all hit.\n\nOutlook: Scenario weights are 30% settlement, 40% managed competition, 20% regional escalation and 10% major maritime crisis. Watch Hormuz transit data, IAEA reports and Security Council activity.","10 minutes":"This longer product needs sourced detail on force posture, inspection status and trade flows that this brief does not include. Add figures from CENTCOM, the IAEA and the World Bank, then regenerate. For now, use the 5-minute assessment."};
+$("bl").innerHTML=Object.keys(B).map(function(x){return '<button>'+x+'</button>'}).join("");
+var timer;$("bl").onclick=function(e){var b=e.target.closest("button");if(!b)return;clearInterval(timer);var t=B[b.textContent],i=0,o=$("out");o.textContent="";timer=setInterval(function(){o.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(timer)},14)};
+var LK=[["CENTCOM public releases","https://www.centcom.mil/MEDIA/PUBLIC-RELEASES/"],["State Dept Iran portal","https://www.state.gov/countries-areas/iran/"],["OFAC Iran sanctions","https://ofac.treasury.gov/sanctions-programs-and-country-information/iran-sanctions"],["OFAC action, 8 Sep 2026","https://ofac.treasury.gov/recent-actions/20260908"],["OFAC action, 14 Jul 2026","https://ofac.treasury.gov/recent-actions/20260714"],["OFAC action, 1 May 2026","https://ofac.treasury.gov/recent-actions/20260501"],["U.S. Virtual Embassy Iran","https://ir.usembassy.gov/"],["OCHA update 09, Sep 2026","https://www.unocha.org/publications/report/iran-islamic-republic/islamic-republic-iran-humanitarian-update-no-09-30-september-2026"],["OCHA update 08, Aug 2026","https://www.unocha.org/publications/report/iran-islamic-republic/islamic-republic-iran-humanitarian-update-no-08-31-august-2026"],["OCHA update 07, Jul 2026","https://www.unocha.org/publications/report/iran-islamic-republic/islamic-republic-iran-humanitarian-update-no-07-31-july-2026"],["OCHA update 06, Jun 2026","https://www.unocha.org/publications/report/iran-islamic-republic/islamic-republic-iran-humanitarian-update-no-06-30-june-2026"],["OCHA update 05, May 2026","https://www.unocha.org/publications/report/iran-islamic-republic/islamic-republic-iran-humanitarian-update-no-05-31-may-2026"],["Security Council documents","https://www.securitycouncilreport.org/un_documents_type/security-council-resolutions/?ctype=Iran&cbtype=iran"],["IAEA Board reports","https://www.iaea.org/newscenter/focus/iran/iaea-and-iran-iaea-board-reports"],["IAEA chronology","https://www.iaea.org/newscenter/focus/iran/chronology-of-key-events"],["IAEA GOV/2026/63","https://www.iaea.org/sites/default/files/documents/gov2026-63.pdf"],["IAEA GOV/2026/33","https://www.iaea.org/sites/default/files/gov2026-33.pdf"],["IAEA member-state communications","https://www.iaea.org/newscenter/focus/iran/iaea-and-iran-member-states-communications"],["World Bank MENA Economic Monitor","https://www.worldbank.org/en/region/mena/publication/mena-economic-monitor"],["World Bank MENAAP update","https://www.worldbank.org/en/region/mena/publication/middle-east-north-africa-afghanistan-and-pakistan-economic-update"],["CSIS Iran program","https://www.csis.org/regions/middle-east/iran"],["CSIS war analysis hub","https://www.csis.org/programs/latest-analysis-war-iran"],["CSIS Gulf energy security","https://www.csis.org/analysis/postwar-threat-gulf-energy-infrastructure"],["CSIS regional security order","https://www.csis.org/analysis/iran-and-emerging-security-order-middle-east"],["ISW Iran update, 27 Nov 2026","https://understandingwar.org/research/middle-east/iran-update-november-27-2026/"],["ISW Iran update, 24 Nov 2026","https://understandingwar.org/research/middle-east/iran-update-november-24-2026/"],["Chatham House Iran","https://www.chathamhouse.org/regions/middle-east-and-north-africa/iran"],["CFR Iran hub","https://www.cfr.org/regions/iran"],["CFR IRGC backgrounder","https://www.cfr.org/backgrounders/irans-revolutionary-guards"],["CFR U.S.–Iran timeline","https://www.cfr.org/articles/us-relations-iran"],["IISS Middle East","https://www.iiss.org/iiss-middle-east/"],["IISS strategic dossiers","https://www.iiss.org/publications/strategic-dossiers/"],["IISS Gulf security research","https://www.iiss.org/research/middle-east-crisis/"],["IISS charting the Middle East","https://www.iiss.org/charting-middle-east/"]];
+$("lk").innerHTML=LK.map(function(l){return '<li><a href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+'</a></li>'}).join("");
+var TL=[
+[`Prelude`,`Diplomacy stalls while the nuclear file deteriorates.`,[[`Jun 2025`,`The IAEA Board finds Iran non-compliant with safeguards. Strikes on Iranian nuclear facilities follow within days.`],[`20 Nov 2025`,`Board resolution GOV/2025/71 orders quarterly reporting. Iran declares its Cairo agreement with the IAEA terminated the same day.`],[`Undated`,`Indirect talks in Oman and nuclear negotiations continue while regional tension rises (per your brief).`]]],
+[`Opening strikes`,`A regional air campaign begins and civilian infrastructure is hit early.`,[[`28 Feb 2026`,`Hostilities between Iran, Israel and the US escalate. Your brief names the US operation Epic Fury.`],[`Early Mar`,`Strikes reach energy sites, including refineries around Tehran. By 11 Mar, more than 25 hospitals are damaged and nine are out of service.`],[`Mar`,`Treasury issues General License U, a narrow energy-related authorization.`],[`7 Apr`,`A temporary ceasefire is announced. OCHA reports conditions still worsening.`]]],
+[`Nuclear crisis`,`Inspectors lose access to the bombed sites and the dispute moves to the UN.`,[[`10 Jun`,`Board resolution GOV/2026/40 follows a non-compliance finding.`],[`7–10 Sep`,`The Director General reports the Agency cannot verify the status of affected facilities. The Board votes to report Iran to the Security Council over Russian and Chinese opposition.`],[`Sep`,`A small group of Iranian lawmakers submits a bill calling for NPT withdrawal.`],[`27 Oct`,`The Director General briefs the Security Council.`],[`18–20 Nov`,`At the Board, the Director General says the only inspections last quarter were at Bushehr. The Agency voices growing concern about the Isfahan enrichment plant.`]]],
+[`Hormuz crisis`,`Shipping and payments through the strait come under strain.`,[[`Jun`,`Treasury guidance (FAQ 1249) addresses payments of Strait of Hormuz tolls.`],[`Undated`,`Commercial transits are disrupted, insurance premiums surge and maritime security operations expand (per your brief). No vessel-level data was available for this dashboard.`]]],
+[`Economic shock`,`Damage to the grid and widening US sanctions compound the downturn.`,[[`15 Jul`,`US strikes on energy infrastructure damage the national grid during peak summer heat.`],[`24 Aug`,`Operation Economic Outcast opens: five more sectors covered, nearly 60 designations, five general licenses suspended.`],[`8 and 10 Sep`,`36 aviation targets designated; specific-license applications now presumed denied.`],[`14 Sep`,`Russia’s VTB Bank is designated under EO 13902.`],[`29 Sep and 1 Oct`,`Defense-ministry procurement networks, then the automotive and rail sectors, are targeted.`],[`Forecast`,`Regional GDP is projected at −2.1% (per your brief).`]]],
+[`Diplomatic response`,`Pressure for de-escalation grows, but no settlement is in view.`,[[`30 Jul`,`OCHA says the regional humanitarian consequences are worsening by the day.`],[`14 Sep`,`UN human rights investigators call for an immediate end to hostilities after US strikes killed civilians.`],[`29 Sep`,`The UN Resident Coordinator says sanctions affect partners and operations.`],[`17–18 Nov`,`CENTCOM rejects an IRGC claim of a drone hit on a US radar in Bahrain. Secretary Rubio says he sees no imminent threat.`],[`19 Nov`,`Western states press Iran at the IAEA to let inspections resume.`]]]];
+$("tl").innerHTML=TL.map(function(t,i){return '<details'+(i==0?' open':'')+'><summary>Phase '+(i+1)+': '+t[0]+'</summary><p>'+t[1]+'</p><ul>'+t[2].map(function(r){return '<li><b>'+r[0]+':</b> '+r[1]+'</li>'}).join('')+'</ul></details>'}).join('');
+B["30 seconds"]=`As of 3 December 2026, risk stays high on military (74), maritime (82) and humanitarian (72) measures. The IAEA has almost no access to the bombed nuclear sites, US sanctions keep widening, and civilian needs are outrunning funding. Diplomatic resolution is rated 35 of 100, and managed competition is the most likely path at 40%.`;
+B["1 minute"]=`As of 3 December 2026, the crisis is 279 days old. Your brief reports 3,300+ civilian deaths, 33,000+ injuries and 149,000+ damaged civilian structures, and WHO’s September figures are consistent with that.\n\nNuclear: the IAEA Board referred Iran to the UN Security Council in September. Inspectors were last able to visit only Bushehr, so the status of the bombed facilities is unverified.\n\nEconomy: Treasury’s Operation Economic Outcast has covered the aviation, automotive and rail sectors and now presumes denial of specific licenses. Regional GDP is forecast at −2.1%.\n\nOutlook: managed competition 40%, negotiated settlement 30%, regional escalation 20%, major maritime crisis 10%.`;
+B["5 minutes"]=`STRATEGIC ASSESSMENT, 3 December 2026\nBasis: your brief plus Treasury, IAEA, UN and press reporting retrieved today. Not independently verified.\n\nSITUATION\nThe conflict escalated on 28 February. A temporary ceasefire on 7 April did not stop the deterioration. Risk scores: maritime 82, military 74, humanitarian 72, economic 68, nuclear 61, diplomatic resolution 35.\n\nNUCLEAR\nThe Board found Iran non-compliant in June and voted in September to report it to the Security Council. Russia and China oppose action there. The Director General told the Board in November that the only inspections last quarter were at Bushehr, so enrichment activity and material at the bombed sites cannot be verified. A small group of Iranian lawmakers has proposed leaving the NPT.\n\nSANCTIONS AND ECONOMY\nSince 24 August the US has covered five more sectors, grounded Iranian aviation, targeted automotive and rail, and ended routine licensing. Grid damage from strikes on energy sites adds to the downturn. The regional GDP forecast is −2.1%.\n\nHUMANITARIAN\nOCHA reports critically low supplies, funding shortfalls and constrained access. UN investigators have called for an end to hostilities.\n\nOUTLOOK\nManaged competition (40%) is the base case. Settlement (30%) would need renewed inspector access. Escalation (20%) and a maritime crisis (10%) are the tail risks.\n\nWATCH\nIAEA access to Isfahan and Natanz, Security Council action, new OFAC sector determinations, Hormuz transit and insurance data, and incidents at Gulf bases.`;
+B["10 minutes"]=`EXECUTIVE INTELLIGENCE PRODUCT, 3 December 2026\nBasis: your brief plus Treasury, IAEA, UN and press reporting retrieved today. Not independently verified. No military order-of-battle or vessel-tracking data was available, so force balance and Hormuz traffic are not assessed here.\n\n1. BOTTOM LINE\nThe crisis is 279 days old and has settled into a high-risk stalemate. Fighting has not ended, verification has collapsed, sanctions are tightening, and humanitarian need exceeds funding. A negotiated exit is possible but not the likeliest outcome.\n\n2. HOW WE GOT HERE\nThe nuclear file was already deteriorating: a June 2025 non-compliance finding, strikes on nuclear sites, and Iran’s termination of the Cairo agreement in November 2025. Hostilities escalated on 28 February 2026. Early strikes hit energy sites and hospitals. A temporary ceasefire on 7 April did not hold conditions steady. The nuclear dispute reached the Security Council in September. US sanctions escalated from 24 August.\n\n3. RISK BY DIMENSION\nMaritime 82: the strait is the sharpest pressure point, with disrupted transits and higher insurance costs per your brief.\nMilitary 74: both sides still trade claims, such as the disputed 17 November Bahrain radar report.\nHumanitarian 72: 3,300+ deaths, 33,000+ injuries, 149,000+ structures, 1,500+ schools and 240+ health facilities affected.\nEconomic 68: regional GDP forecast −2.1%, with sector-wide US sanctions and grid damage.\nNuclear 61: the Agency cannot verify the bombed sites and Iran continues to refuse the access it requests.\nDiplomatic resolution 35: mediation by Oman and Qatar continues, but positions are far apart.\n\n4. SCENARIOS\nA. Negotiated settlement, 30%, medium impact. Needs a swap of inspector access for sanctions relief.\nB. Managed competition, 40%, high impact. Continued sanctions, limited strikes, no verification.\nC. Regional escalation, 20%, very high impact. Most likely trigger: a mass-casualty strike on a Gulf base or a move toward NPT withdrawal.\nD. Major maritime crisis, 10%, extreme impact. A sustained closure or attack on shipping in Hormuz.\n\n5. INDICATORS\nDe-escalation: inspectors reach Isfahan or Natanz, Security Council engagement, sanctions licenses reopened, insurance premiums easing.\nEscalation: parliamentary action on the NPT, new OFAC sector determinations, attacks on Gulf bases, vessel incidents near Qeshm or Bandar Abbas.\n\n6. GAPS\nForce posture, missile inventories, shipping flows and trade volumes need sourced data from CENTCOM, IISS, ISW and the World Bank before the next update.`;
+$("bl").onclick=function(e){var b=e.target.closest("button");if(!b)return;clearInterval(timer);var t=B[b.textContent],i=0,o=$("out");o.textContent="";timer=setInterval(function(){i=Math.min(t.length,i+(t.length>800?8:3));o.textContent=t.slice(0,i);if(i>=t.length)clearInterval(timer)},16)};
+function brief(name,type){clearInterval(timer);var t=B[name],i=0,o=$("out");document.querySelectorAll("#bl button").forEach(function(x){x.classList.toggle("on",x.textContent==name)});if(!type){o.textContent=t;return}o.textContent="";timer=setInterval(function(){i=Math.min(t.length,i+(t.length>800?8:3));o.textContent=t.slice(0,i);if(i>=t.length)clearInterval(timer)},16)}
+$("bl").onclick=function(e){var b=e.target.closest("button");if(b)brief(b.textContent,true)};
+brief("5 minutes",false);
+</script></body></html>
