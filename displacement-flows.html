@@ -27,7 +27,7 @@ nav a{color:var(--mut);text-decoration:none;padding:5px 12px;border-radius:99px;
 .tick .tr{flex:1;overflow:hidden}.tick .run{display:inline-block;padding-left:100%;animation:sc 90s linear infinite}.tick:hover .run{animation-play-state:paused}
 .tick a{color:var(--txt);text-decoration:none;font-size:13px;padding:0 24px;border-right:1px solid var(--line)}.tick a:hover{color:var(--gold)}.tick small{color:var(--mut);font:10px var(--mono);margin-left:8px}
 @keyframes sc{to{transform:translateX(-100%)}}
-#map,#mapA,#mapB{height:560px;border-radius:12px;background:#0a1020}
+#map,#mapA,#mapB{height:560px;border-radius:12px;background:#000}.leaflet-container{background:#000}.dk{filter:invert(1) hue-rotate(200deg) brightness(.8) contrast(1.15) saturate(.45)}
 .leaflet-popup-content-wrapper,.leaflet-tooltip{background:#101828;color:var(--txt);border:1px solid #5a4a22}.leaflet-popup-tip{background:#101828}
 .bar{display:grid;grid-template-columns:150px 1fr 90px;gap:10px;align-items:center;margin:10px 0;font-size:14px}
 .bar i{display:block;height:18px;border-radius:4px;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1);background:linear-gradient(90deg,#8a6a2a,var(--gold),#8a6a2a);background-size:200% 100%;animation:sh 3s linear infinite}
@@ -65,7 +65,7 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th{font:11px var(--mo
 <p class="sub">Real map. Orange marks the two countries of origin in this brief. Gold marks the countries the UNHCR Syria portal lists as hosting registered Syrian refugees.</p>
 <div class="card"><div id="mapA"></div>
 <span class="bd" data-p="tr">Türkiye: Government of Türkiye via UNHCR</span> <span class="bd" data-p="reg4">Egypt, Iraq, Jordan, Lebanon: UNHCR</span> <span class="bd s" data-p="syr9">Syria: supplied</span> <span class="bd s" data-p="yemidp">Yemen: supplied</span>
-<p class="note">Country outlines load from a public GeoJSON file and need internet access. Map: OpenStreetMap contributors, CARTO.</p></div></section>
+<p class="note">Map: OpenStreetMap contributors. Highlighted country outlines load from a public world.geo.json file.</p></div></section>
 
 <section id="sea" class="rv"><h2>Routes by boat</h2>
 <p class="sub">The main Mediterranean sea corridors into the EU in 2026, from Frontex releases. Boats are illustrative and show direction only. The Frontex releases opened for this page do not break out Syrian nationals, so these routes show where boat crossings happen, not how many Syrians use them.</p>
@@ -82,7 +82,7 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th{font:11px var(--mo
 <p class="sub">Real map. The glowing line follows the corridor named in the brief, from Syria through Türkiye and the Aegean to Germany. Particles are illustrative: they show direction, not measured volumes by segment, because no verified segment-level volumes are loaded. Hover a segment or a marker.</p>
 <div class="card"><div class="tags" id="tags"></div><div id="map"></div>
 <span class="bd" data-p="eucorr">Source: European Council, Eastern Mediterranean Route</span> <span class="bd" data-p="frontexm">Source: Frontex route classification</span>
-<p class="note">Map: OpenStreetMap contributors, CARTO. The map and tiles need internet access and load on your hosted site.</p></div></section>
+<p class="note">Map: OpenStreetMap contributors, shown in a dark theme. Needs internet access and loads on your hosted site.</p></div></section>
 
 <section id="frontex" class="rv"><h2>Eastern Mediterranean route: crossings detected in 2026</h2>
 <p class="sub">Cumulative detections of irregular border crossings at EU external borders on this route, from Frontex preliminary data. Frontex states the Libya to Crete corridor was the busiest part of the route in 2026, ahead of the Türkiye land border and the eastern Aegean islands, so the route no longer describes Syrian movements alone.</p>
@@ -132,6 +132,8 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th{font:11px var(--mo
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
+const GJ=fetch('https://raw.githubusercontent.com/johan/world.geo.json/master/countries.geo.json').then(r=>r.json());
+function base(m){m.getContainer().style.background='#000';L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors',maxZoom:9,className:'dk'}).addTo(m)}
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const FX='https://www.frontex.europa.eu/media-centre/news/news-release/';
 const P={
@@ -166,8 +168,8 @@ const TK=[['Frontex: irregular crossings into the EU down 29% in the first ten m
 `<a href="${P.ret18.u}" target="_blank" rel="noopener">UNHCR: Regional update on returns to Syria, April to May 2026<small>Jul 2026 | Syria, Lebanon, Jordan, Türkiye</small></a><a href="${P.fund2.u}" target="_blank" rel="noopener">ALNAP: Syria and Venezuela plans received only 10% of required funding in 2025<small>2026 | Regional</small></a>`;
 $('#run').innerHTML=TK+TK;
 // map
-const map=L.map('map',{scrollWheelZoom:false}).setView([42,26],5);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap contributors &copy; CARTO',maxZoom:10}).addTo(map);
+const map=L.map('map',{scrollWheelZoom:false,maxZoom:9,minZoom:3}).setView([42,26],5);
+base(map);
 const W={Aleppo:[36.2,37.16,'Syria'],Idlib:[35.93,36.63,'Syria'],Damascus:[33.51,36.29,'Syria'],Gaziantep:[37.07,37.38,'Türkiye'],Istanbul:[41.01,28.98,'Türkiye'],Izmir:[38.42,27.14,'Türkiye'],Lesbos:[39.1,26.55,'Greece'],Athens:[37.98,23.73,'Greece'],Skopje:[41.99,21.43,'North Macedonia'],Belgrade:[44.79,20.45,'Serbia'],Budapest:[47.5,19.04,'Hungary'],Vienna:[48.21,16.37,'Austria'],Munich:[48.14,11.58,'Germany'],Berlin:[52.52,13.4,'Germany']};
 const trunk=['Gaziantep','Istanbul','Izmir','Lesbos','Athens','Skopje','Belgrade','Budapest','Vienna','Munich','Berlin'];
 const paths=[['Aleppo',...trunk],['Idlib',...trunk],['Damascus','Aleppo',...trunk]].map(p=>p.map(n=>W[n].slice(0,2)));
@@ -188,15 +190,15 @@ const EG=L.layerGroup();EN.forEach(e=>L.circleMarker(e[1],{radius:11,color:'#4aa
 $('#tags').innerHTML='<button class="on" id="b1">Corridor</button><button id="b2">Europe entry points</button>';
 $('#b2').onclick=function(){const on=map.hasLayer(EG);on?map.removeLayer(EG):EG.addTo(map);this.classList.toggle('on',!on)};
 // Middle East map
-const mA=L.map('mapA',{scrollWheelZoom:false}).setView([30,41],4);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap contributors &copy; CARTO',maxZoom:9}).addTo(mA);
+const mA=L.map('mapA',{scrollWheelZoom:false,maxZoom:9,minZoom:3}).setView([30,41],4);
+base(mA);
 const RO={Syria:['Country of origin','#f08a2c'],Yemen:['Country of origin, internal displacement','#f08a2c'],Turkey:['Hosts registered Syrian refugees','#e0b25a'],Lebanon:['Hosts registered Syrian refugees','#e0b25a'],Jordan:['Hosts registered Syrian refugees','#e0b25a'],Iraq:['Hosts registered Syrian refugees','#e0b25a'],Egypt:['Hosts registered Syrian refugees','#e0b25a']};
 const LB=[['Syria',[34.8,38.9]],['Yemen',[15.9,47.6]],['Türkiye',[39,35]],['Lebanon',[33.9,35.9]],['Jordan',[31.2,36.5]],['Iraq',[33,43.7]],['Egypt',[26.8,30.8]]];
 LB.forEach(l=>L.circleMarker(l[1],{radius:4,color:'#fff',weight:1,fillColor:'#e0b25a',fillOpacity:1}).addTo(mA).bindTooltip(l[0],{permanent:true,direction:'right',offset:[6,0]}));
-fetch('https://raw.githubusercontent.com/johan/world.geo.json/master/countries.geo.json').then(r=>r.json()).then(g=>L.geoJSON(g,{style:f=>RO[f.properties.name]?{color:RO[f.properties.name][1],weight:1.5,fillColor:RO[f.properties.name][1],fillOpacity:.3}:{color:'#2c3b57',weight:.6,fillOpacity:0},onEachFeature:(f,l)=>{const r=RO[f.properties.name];if(r)l.bindTooltip('<b>'+f.properties.name+'</b><br>'+r[0],{sticky:true})}}).addTo(mA)).catch(()=>console.warn('GeoJSON not loaded'));
+GJ.then(g=>L.geoJSON(g,{style:f=>RO[f.properties.name]?{color:RO[f.properties.name][1],weight:1.5,fillColor:RO[f.properties.name][1],fillOpacity:.3}:{color:'#2b3445',weight:.7,fillOpacity:0},onEachFeature:(f,l)=>{const r=RO[f.properties.name];if(r)l.bindTooltip('<b>'+f.properties.name+'</b><br>'+r[0],{sticky:true})}}).addTo(mA)).catch(()=>console.warn('GeoJSON not loaded'));
 // Sea routes
-const mB=L.map('mapB',{scrollWheelZoom:false}).setView([36,19],5);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap contributors &copy; CARTO',maxZoom:9}).addTo(mB);
+const mB=L.map('mapB',{scrollWheelZoom:false,maxZoom:9,minZoom:3}).setView([36,19],5);
+base(mB);
 const SR=[
 ['Aegean crossing: Ayvalik to Lesbos','Eastern Mediterranean route',[[39.31,26.69],[39.1,26.55]],'#4aa8ff'],
 ['Aegean crossing: Cesme to Chios','Eastern Mediterranean route',[[38.32,26.3],[38.37,26.14]],'#4aa8ff'],
